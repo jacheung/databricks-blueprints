@@ -50,6 +50,13 @@ With **self-managed embeddings** you compute `body_vector` yourself, here with
 `ai_query('databricks-gte-large-en', body)`. Both indexes reuse the same vector, so `body` is embedded once
 instead of once per index.
 
+**Self-managed embeddings are a separate choice from the split.** The split works the same with managed embeddings
+(`embedding_source_column` on each index): drop `body_vector` from `docs_wide` and `NARROW_TABLES`, and each index
+embeds `body` during its own sync. Self-managed pays off here because both indexes embed the same text. With
+managed embeddings, each index would embed `body` separately, on the first build and on every edit to `body`.
+If your indexes embed different columns, there's nothing to share, and managed embeddings are simpler: no
+embedding step in the source writer, and `query_text` works at query time (step 5).
+
 Keeping the vector fresh is the source writer's job, not the index's: when `body` changes, the same write must
 recompute `body_vector`. `ai_query` isn't allowed inside `UPDATE` or `MERGE` (it's non-deterministic), so appendix A1
 embeds the edited rows into a staging table first, then MERGEs the new text and vector into `docs_wide` together.
