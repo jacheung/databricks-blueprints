@@ -24,6 +24,7 @@ Unfinished work lives in its kind's folder and is marked **In progress** below.
 | [real-time-endpoint-tracing](patterns/real-time-endpoint-tracing/) | Pattern | Complete | MLflow tracing for asynchronous calls and model serving. |
 | [quick-end-to-end-ML](patterns/quick-end-to-end-ML/) | Pattern | Complete | Synthetic data, model training, champion/challenger validation, and deployment. |
 | [split-source-table-per-index](patterns/split-source-table-per-index/) | Pattern | Complete | One narrow, CDF-enabled table per AI Search index, so each index only syncs changes to its own columns. |
+| [ai-runtime-sharded-forecasting](patterns/ai-runtime-sharded-forecasting/) | Pattern | In progress | Stallion TFT on AI Runtime: in-memory or series-sharded (iterable of map-style shards) loading from UC, one Lightning fit on an A10, express deployment to a GPU endpoint; measured A10 crossover at ~50M rows. |
 
 ## What every runnable blueprint should document
 
