@@ -54,7 +54,7 @@ There are two OBO mechanisms. Which one applies depends on the IdP and the cloud
 
 | Step | Google (A, any cloud) | Entra ID on AWS / GCP (A) | Entra ID on Azure (B) |
 |---|---|---|---|
-| **① User sign-in** | Google Sign-In returns an **ID token**: `iss=https://accounts.google.com`, `aud=<your OAuth client ID>`, `email` | Entra sign-in (MSAL) returns an **ID token**: `iss=https://login.microsoftonline.com/<tenant>/v2.0`, `aud=<app client ID>`, `preferred_username` | Entra sign-in returns an **access token for your app's API** (`aud=api://<app client ID>`). An ID token won't work for Entra's OBO flow. |
+| **① User sign-in** | Google Sign-In returns an **ID token**: `iss=https://accounts.google.com`, `aud=<your OAuth client ID>`, `email` | Entra sign-in (MSAL) returns an **ID token**: `iss=https://login.microsoftonline.com/<tenant>/v2.0`, `aud=<app client ID>`, `preferred_username`. Use the ID token, not an access token: a Microsoft Graph access token has a different `aud` and issuer and won't match. | Entra sign-in returns an **access token for your app's API** (`aud=api://<app client ID>`). An ID token won't work for Entra's OBO flow. |
 | **② Request to app** | Token in a header, a cookie, or a callback | Same | Same |
 | **③ One-time trust setup** | Account federation policy: `issuer=https://accounts.google.com`, `audiences=[<client ID>]`, `subject_claim=email` | Account federation policy: `issuer=https://login.microsoftonline.com/<tenant>/v2.0`, `audiences=[<app client ID>]`, `subject_claim=preferred_username` | Entra app registration that exposes an API scope and has the delegated **AzureDatabricks → user_impersonation** permission. Consent to that permission: a tenant admin grants it once, or each user consents (otherwise `AADSTS65001`). No federation policy. |
 | **App credentials** | None | None | The Entra app's client secret or certificate, from a secret store |
@@ -64,6 +64,9 @@ There are two OBO mechanisms. Which one applies depends on the IdP and the cloud
 | **⑤ Call AI Gateway** | Bearer token, runs as the user | Same | Same |
 | **Token refresh** | No refresh token: the Databricks token expires with the ID token, so exchange a fresh one | Same | MSAL caches and refreshes the token |
 | **Tested end-to-end** | Yes (`02_sp_obo_auth_patterns`, Path 3) | Yes (`02c_obo_entra_id`, Path A) | Yes (`02c_obo_entra_id`, Path B) |
+
+For the Entra ID side of both setups, step by step, plus ID tokens vs. access tokens, see
+[docs/entra_setup.md](docs/entra_setup.md).
 
 ### How Databricks resolves the user (A)
 
