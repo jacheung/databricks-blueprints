@@ -56,14 +56,14 @@ There are two OBO mechanisms. Which one applies depends on the IdP and the cloud
 |---|---|---|---|
 | **① User sign-in** | Google Sign-In returns an **ID token**: `iss=https://accounts.google.com`, `aud=<your OAuth client ID>`, `email` | Entra sign-in (MSAL) returns an **ID token**: `iss=https://login.microsoftonline.com/<tenant>/v2.0`, `aud=<app client ID>`, `preferred_username` | Entra sign-in returns an **access token for your app's API** (`aud=api://<app client ID>`). An ID token won't work for Entra's OBO flow. |
 | **② Request to app** | Token in a header, a cookie, or a callback | Same | Same |
-| **③ One-time trust setup** | Account federation policy: `issuer=https://accounts.google.com`, `audiences=[<client ID>]`, `subject_claim=email` | Account federation policy: `issuer=https://login.microsoftonline.com/<tenant>/v2.0`, `audiences=[<app client ID>]`, `subject_claim=preferred_username` | Entra app registration that exposes an API scope and has the delegated **AzureDatabricks → user_impersonation** permission, with admin consent. No federation policy. |
+| **③ One-time trust setup** | Account federation policy: `issuer=https://accounts.google.com`, `audiences=[<client ID>]`, `subject_claim=email` | Account federation policy: `issuer=https://login.microsoftonline.com/<tenant>/v2.0`, `audiences=[<app client ID>]`, `subject_claim=preferred_username` | Entra app registration that exposes an API scope and has the delegated **AzureDatabricks → user_impersonation** permission. Consent to that permission: a tenant admin grants it once, or each user consents (otherwise `AADSTS65001`). No federation policy. |
 | **App credentials** | None | None | The Entra app's client secret or certificate, from a secret store |
 | **④ Token request** | `POST <workspace>/oidc/v1/token` with `grant_type=…:token-exchange`, `subject_token=<ID token>`, `subject_token_type=…:token-type:jwt`, `scope=all-apis` | Same as Google | `POST login.microsoftonline.com/<tenant>/oauth2/v2.0/token` with `grant_type=…:jwt-bearer`, `assertion=<user access token>`, `scope=2ff814a6-3304-4ab8-85cb-cd0e6f879c1d/.default`, `requested_token_use=on_behalf_of` |
 | **Issuer of the Databricks token** | Databricks | Databricks | Entra ID |
-| **User matching** | `email` claim must equal the Databricks username | `preferred_username` (the UPN) must equal the Databricks username. `sub` is opaque in Entra and won't match. | The user's Entra identity, provisioned through SCIM or automatic identity management |
+| **User matching** | `email` claim must equal the Databricks username | `preferred_username` (usually the UPN) must equal the Databricks username. `sub` is opaque in Entra and won't match. For B2B guests, `upn` is `…#EXT#@…`, so don't use it. | The user's Entra identity, provisioned through SCIM or automatic identity management |
 | **⑤ Call AI Gateway** | Bearer token, runs as the user | Same | Same |
 | **Token refresh** | No refresh token: the Databricks token expires with the ID token, so exchange a fresh one | Same | MSAL caches and refreshes the token |
-| **Status in this repo** | Tested end-to-end (`02_sp_obo_auth_patterns`, Path 3) | Per the docs, untested (`02c_obo_entra_id`, Path A) | Per the docs, untested (`02c_obo_entra_id`, Path B) |
+| **Tested end-to-end** | Yes (`02_sp_obo_auth_patterns`, Path 3) | Yes (`02c_obo_entra_id`, Path A) | Yes (`02c_obo_entra_id`, Path B) |
 
 ### How Databricks resolves the user (A)
 
@@ -87,7 +87,9 @@ Databricks user named exactly `jon.cheung@databricks.com`.
        "audiences": ["<your client ID>"],
        "subject_claim": "email"}}'
      ```
-   - B: add the AzureDatabricks `user_impersonation` permission to the Entra app registration and grant admin consent.
+   - B: add the AzureDatabricks `user_impersonation` permission to the Entra app registration. Either a tenant admin
+     grants consent once, or each user consents the first time (have the app's sign-in request the permission, or
+     the OBO call fails with `AADSTS65001`).
 3. **Provision users** in Databricks with usernames that match the subject claim, ideally synced from the IdP with SCIM.
 4. **Grant access to groups,** not individuals: query permission on the AI Gateway endpoint, plus per-user rate limits
    if you want them.

@@ -10,8 +10,8 @@
 # MAGIC | AWS or GCP | **A: Databricks token exchange**, the same as Path 3 in `02_sp_obo_auth_patterns`, with Entra as the IdP | Databricks |
 # MAGIC | Azure | **B: Entra's own OBO flow**, no federation policy | Entra ID |
 # MAGIC
-# MAGIC Path A's exchange was verified end-to-end with a Google ID token. The Entra versions below follow the same
-# MAGIC Databricks and Microsoft docs but haven't been run yet: the last cell checks whose identity a token carries.
+# MAGIC Both paths were verified end-to-end: each returned a token that runs as the signed-in user. The last cell
+# MAGIC checks whose identity a token carries.
 
 # COMMAND ----------
 
@@ -35,6 +35,7 @@
 # MAGIC - `sub` (the default) is a per-app opaque ID in Entra, so it never matches.
 # MAGIC - `email` is optional in Entra tokens; add it as an optional claim on the app registration first.
 # MAGIC - `preferred_username` is usually the UPN; it works when UPNs equal Databricks usernames (sync users with SCIM).
+# MAGIC - `upn` for B2B guest users looks like `name_domain.com#EXT#@tenant.onmicrosoft.com`, so don't use it.
 
 # COMMAND ----------
 
@@ -71,7 +72,9 @@ user_access_token = resp.json()["access_token"]
 # MAGIC
 # MAGIC One-time setup on the Entra app registration:
 # MAGIC 1. **Expose an API** (e.g. `api://<client-id>/access_as_user`), so users sign in to your app with a token whose `aud` is your app.
-# MAGIC 2. **API permissions → AzureDatabricks → `user_impersonation`** (delegated), then grant admin consent.
+# MAGIC 2. **API permissions → AzureDatabricks → `user_impersonation`** (delegated). Then consent to it: a tenant admin
+# MAGIC    clicks **Grant admin consent** once, or each user consents the first time they sign in (have the app's sign-in
+# MAGIC    request `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d/user_impersonation`). Without consent the OBO call returns `AADSTS65001`.
 # MAGIC 3. **Certificates & secrets:** a client secret (or certificate) for the app. Store it in a secret store.
 # MAGIC
 # MAGIC Users must exist in the workspace (SCIM or automatic identity management). An Entra **ID token** can't be used
