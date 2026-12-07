@@ -6,21 +6,21 @@ Two authentication patterns for accessing Databricks AI Gateway from external ap
 
 ## The two routes
 
-![Route 1 (M2M): the app reads SP credentials from a secret store, gets a client_credentials token, and calls AI Gateway as the SP. Route 2 (OBO): the user signs in to an IdP, the app exchanges the user's ID token plus SP credentials for a token carrying the user's identity, and calls AI Gateway as the user](docs/auth_routes.svg)
+![Route 1 (M2M): the app reads SP credentials from a secret store, gets a client_credentials token, and calls AI Gateway as the SP. Route 2 (OBO): the user signs in to an IdP, the app exchanges the user's ID token, with no Databricks secret, for a token carrying the user's identity, and calls AI Gateway as the user](docs/auth_routes.svg)
 
 Each number in the diagram is a row in the table below.
 
-| Phase | Route 1: Pure SP (M2M) | Route 2: OBO via SP |
-|-------|------------------------|---------------------|
-| ① User sign-in | — | User signs in to an external IdP (Google Sign-In, Okta, IAP, …), which returns an **ID token** (JWT with an `email` claim) |
+| Phase | Route 1: Pure SP (M2M) | Route 2: OBO |
+|-------|------------------------|--------------|
+| ① User sign-in | — | User signs in to an external IdP (Google Sign-In, Okta, Entra ID, …), which returns an **ID token** (a JWT) |
 | ② Request to app | User/Agent calls the app | User calls the app with the ID token (header, cookie, or redirect callback) |
-| ③ SP credentials | App reads `client_id` + `client_secret` from a secret store | Same |
-| ④ Get a Databricks token | `POST /oidc/v1/token`, `grant_type=client_credentials` → token as **the SP** | `POST /oidc/v1/token`, token exchange: SP credentials authenticate the call, the user's JWT is the `subject_token` → token as **the user** |
+| ③ What Databricks trusts | The SP's `client_id` + `client_secret`, which the app reads from a secret store | No Databricks secret: an **account federation policy** (one-time, account admin) trusts the IdP |
+| ④ Get a Databricks token | `POST /oidc/v1/token`, `grant_type=client_credentials` → token as **the SP** | `POST /oidc/v1/token`, token exchange with the user's JWT as the `subject_token` → token as **the user** |
 | ⑤ Call AI Gateway | Runs as the SP | Runs as the user |
 | Rate limits, audit, cost | Shared: one identity for every caller | Per user |
-| Endpoint permission needed by | The SP | The user (the SP's permissions don't matter) |
-| Extra setup | — | IdP registered in the Account Console; SP allowed to perform token exchange; each user exists in Databricks with the same email (see below) |
-| Use when | Simplest to implement; per-user attribution isn't needed | You need per-user limits, audit, or cost attribution |
+| Endpoint permission needed by | The SP | The user |
+| Extra setup | — | Federation policy for the IdP; each user exists in Databricks with a username equal to the policy's subject claim (see below) |
+| Use when | Simplest to implement; per-user attribution isn't needed | You need per-user limits, audit, cost, or data access |
 
 The token exchange in ④ (full example in `02_sp_obo_auth_patterns`):
 
@@ -30,24 +30,86 @@ requests.post(
     data={
         "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
         "subject_token": user_id_token,  # the user's JWT from the IdP
-        "subject_token_type": "urn:ietf:params:oauth:token-type:id_token",
+        "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
         "scope": "all-apis",
-    },
-    auth=(SP_CLIENT_ID, SP_CLIENT_SECRET),  # HTTP Basic: the SP authenticates the exchange
+    },  # no SP credentials: sending them makes the exchange authenticate as the SP instead of the user
 )
 ```
 
 ---
 
-## Identity Resolution in OBO
+## OBO by identity provider and workspace cloud
 
-Databricks resolves the user via **exact email match**:
+There are two OBO mechanisms. Which one applies depends on the IdP and the cloud the workspace runs on:
 
-1. Extracts `email` claim from the user's JWT
-2. Looks up a Databricks user with that exact email
-3. Match → issues token as that user | No match → exchange fails
+| | AWS workspace | Azure workspace | GCP workspace |
+|---|---|---|---|
+| **Google / other OIDC IdP** (Okta, Auth0, …) | A | A | A |
+| **Microsoft Entra ID** | A | **B** | A |
 
-Example: If the JWT contains `email: jon.cheung@databricks.com`, there must be a Databricks user with exactly that email.
+- **A: Databricks token exchange.** Databricks issues the token, trusting the IdP through an account federation policy.
+- **B: Entra's own OBO flow.** Entra issues a token that Azure Databricks accepts directly. No federation policy.
+
+![A (Databricks token exchange): the app forwards the user's ID token down to the Databricks token endpoint, which checks it against a federation policy and returns a token as the user. B (Entra ID on Azure Databricks): the app sends its Entra app credentials and the user's token up to Entra, which returns a token for Azure Databricks as the user. Both then call AI Gateway as the user](docs/obo_routes.svg)
+
+| Step | Google (A, any cloud) | Entra ID on AWS / GCP (A) | Entra ID on Azure (B) |
+|---|---|---|---|
+| **① User sign-in** | Google Sign-In returns an **ID token**: `iss=https://accounts.google.com`, `aud=<your OAuth client ID>`, `email` | Entra sign-in (MSAL) returns an **ID token**: `iss=https://login.microsoftonline.com/<tenant>/v2.0`, `aud=<app client ID>`, `preferred_username` | Entra sign-in returns an **access token for your app's API** (`aud=api://<app client ID>`). An ID token won't work for Entra's OBO flow. |
+| **② Request to app** | Token in a header, a cookie, or a callback | Same | Same |
+| **③ One-time trust setup** | Account federation policy: `issuer=https://accounts.google.com`, `audiences=[<client ID>]`, `subject_claim=email` | Account federation policy: `issuer=https://login.microsoftonline.com/<tenant>/v2.0`, `audiences=[<app client ID>]`, `subject_claim=preferred_username` | Entra app registration that exposes an API scope and has the delegated **AzureDatabricks → user_impersonation** permission, with admin consent. No federation policy. |
+| **App credentials** | None | None | The Entra app's client secret or certificate, from a secret store |
+| **④ Token request** | `POST <workspace>/oidc/v1/token` with `grant_type=…:token-exchange`, `subject_token=<ID token>`, `subject_token_type=…:token-type:jwt`, `scope=all-apis` | Same as Google | `POST login.microsoftonline.com/<tenant>/oauth2/v2.0/token` with `grant_type=…:jwt-bearer`, `assertion=<user access token>`, `scope=2ff814a6-3304-4ab8-85cb-cd0e6f879c1d/.default`, `requested_token_use=on_behalf_of` |
+| **Issuer of the Databricks token** | Databricks | Databricks | Entra ID |
+| **User matching** | `email` claim must equal the Databricks username | `preferred_username` (the UPN) must equal the Databricks username. `sub` is opaque in Entra and won't match. | The user's Entra identity, provisioned through SCIM or automatic identity management |
+| **⑤ Call AI Gateway** | Bearer token, runs as the user | Same | Same |
+| **Token refresh** | No refresh token: the Databricks token expires with the ID token, so exchange a fresh one | Same | MSAL caches and refreshes the token |
+| **Status in this repo** | Tested end-to-end (`02_sp_obo_auth_patterns`, Path 3) | Per the docs, untested (`02c_obo_entra_id`, Path A) | Per the docs, untested (`02c_obo_entra_id`, Path B) |
+
+### How Databricks resolves the user (A)
+
+Databricks checks the JWT against each account federation policy: `iss` equals the policy's issuer, the signature
+verifies against the issuer's published keys, `aud` is one of the policy's audiences, and the token hasn't expired.
+It then reads the policy's `subject_claim` (default `sub`) and looks up the Databricks user with exactly that
+username. A match returns a token for that user. Anything else returns `400 invalid_grant`.
+
+Example: with `subject_claim=email` and a JWT containing `email: jon.cheung@databricks.com`, there must be a
+Databricks user named exactly `jon.cheung@databricks.com`.
+
+### Setting up OBO for your app
+
+1. **Register your app with the IdP.** Usually this already exists, because your users already sign in to the app:
+   a Google OAuth client, an Okta app, or an Entra app registration. Note its client ID.
+2. **Create the trust (one-time).**
+   - A: an account admin creates an account federation policy, for example:
+     ```bash
+     databricks account federation-policy create --json '{"oidc_policy": {
+       "issuer": "https://accounts.google.com",
+       "audiences": ["<your client ID>"],
+       "subject_claim": "email"}}'
+     ```
+   - B: add the AzureDatabricks `user_impersonation` permission to the Entra app registration and grant admin consent.
+3. **Provision users** in Databricks with usernames that match the subject claim, ideally synced from the IdP with SCIM.
+4. **Grant access to groups,** not individuals: query permission on the AI Gateway endpoint, plus per-user rate limits
+   if you want them.
+5. **In the app,** exchange the user's token, cache the result until it expires, and call AI Gateway with it. Check
+   once that `/api/2.0/preview/scim/v2/Me` returns the end user, not a service principal.
+
+Things to know:
+
+- Only register IdPs your organization fully controls. An account federation policy applies to the whole account.
+- Tokens last about an hour. When one expires, get a fresh token from the IdP and exchange again.
+- If the app also makes calls as itself (M2M), it still needs an SP for those. The OBO path doesn't.
+
+### OBO vs. an SP
+
+With an OBO token, everything Databricks enforces applies to the end user: Unity Catalog grants, row filters and
+column masks (`current_user()`, `is_member()`), AI Gateway's per-user rate limits and usage tracking, audit logs, and
+downstream services such as SQL warehouses, Vector Search, and Genie. Putting an SP in the middle collapses all of
+that onto one identity, and the app has to enforce per-user access itself.
+
+An SP is still the right choice when per-user identity doesn't matter: you grant permissions once to one principal,
+and users need no grants of their own. Many apps use both: OBO for anything user-scoped, and an SP for shared
+resources users shouldn't touch directly, such as writing app logs to a table.
 
 ---
 
@@ -56,5 +118,6 @@ Example: If the JWT contains `email: jon.cheung@databricks.com`, there must be a
 | Notebook | Description |
 |----------|-------------|
 | `01_sp_secrets` | SP credential management and token retrieval patterns |
-| `02_sp_obo_auth_patterns` | OBO token exchange implementation |
+| `02_sp_obo_auth_patterns` | M2M paths with the OpenAI SDK and LangChain, and the OBO token exchange (Path 3) |
 | `02b_google_adk_via_sp` | Google ADK agent accessing AI Gateway via SP |
+| `02c_obo_entra_id` | OBO with Microsoft Entra ID: token exchange on AWS/GCP (A) and Entra's OBO flow on Azure (B) |

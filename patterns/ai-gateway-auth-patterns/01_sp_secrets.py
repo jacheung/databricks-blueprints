@@ -16,7 +16,7 @@ from databricks.sdk import WorkspaceClient
 
 w = WorkspaceClient()
 
-SCOPE = "gemini-scopes"
+SCOPE = "ai-gateway-auth-patterns"
 
 # Create the scope (no-op if it already exists)
 try:
@@ -48,8 +48,8 @@ dbutils.widgets.remove("CLIENT_SECRET")
 
 # DBTITLE 1,Retrieve secrets (usage example)
 # How to retrieve these secrets in any notebook:
-client_id = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-client_secret = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+client_id = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_ID")
+client_secret = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_SECRET")
 
 # Values are redacted in notebook output — safe to use in API calls
 print(f"CLIENT_ID loaded: {client_id[:4]}...")

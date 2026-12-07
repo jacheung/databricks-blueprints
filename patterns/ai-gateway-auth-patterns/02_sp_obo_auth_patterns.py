@@ -14,8 +14,8 @@ from openai import OpenAI
 # --- Configuration ---
 # Replace these with your service principal credentials stored in Databricks Secrets.
 # If running outside Databricks (e.g. GCP Cloud Run, Cloud Functions), retrieve these from GCP Secret Manager instead — the workload identity of your GCP service provides the bootstrap auth to read secrets without needing another Databricks SP.
-SP_CLIENT_ID = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-SP_CLIENT_SECRET = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+SP_CLIENT_ID = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_ID")
+SP_CLIENT_SECRET = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_SECRET")
 
 # Workspace URL (no trailing slash)
 WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.com"
@@ -88,8 +88,8 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 # In GCP (Cloud Run / Cloud Functions): swap these lines for
 #   google.cloud.secretmanager to retrieve the same values — the workload
 #   identity of your GCP service bootstraps access to Secret Manager.
-SP_CLIENT_ID = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-SP_CLIENT_SECRET = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+SP_CLIENT_ID = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_ID")
+SP_CLIENT_SECRET = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_SECRET")
 WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.com"
 
 # --- Authentication via WorkspaceClient (SP OAuth M2M) ---
@@ -97,7 +97,7 @@ WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.c
 # /oidc/v1/token call needed. It will request, cache, and refresh M2M tokens
 # automatically using the SP credentials you provide.
 w = WorkspaceClient(
-    host=WORKSPACE_URL,SP 
+    host=WORKSPACE_URL,
     client_id=SP_CLIENT_ID,
     client_secret=SP_CLIENT_SECRET,
 )
@@ -139,7 +139,7 @@ print(response.content)
 # DBTITLE 1,Path 3: OBO Token Exchange
 # MAGIC %md
 # MAGIC ## Path 3: On-Behalf-Of (OBO) Token Exchange
-# MAGIC User-delegated approach — the SP exchanges a user's external IdP token for a Databricks token that carries the **user's** identity. Same `/oidc/v1/token` endpoint, different `grant_type`.
+# MAGIC User-delegated approach — the app exchanges a user's external IdP token for a Databricks token that carries the **user's** identity. Same `/oidc/v1/token` endpoint, different `grant_type`, and **no SP credentials**: an account federation policy is what makes Databricks trust the IdP.
 
 # COMMAND ----------
 
@@ -148,8 +148,8 @@ import requests
 from openai import OpenAI
 
 # --- Configuration ---
-SP_CLIENT_ID = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-SP_CLIENT_SECRET = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+# No SP credentials here: sending them (HTTP Basic or client_id) turns the call into workload
+# identity federation, which authenticates as the SP and loses the user's identity.
 WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.com"
 
 # --- Step 1: Obtain the user's ID token from the external IdP ---
@@ -160,18 +160,21 @@ WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.c
 #   user_id_token = request.headers["Authorization"].replace("Bearer ", "")
 #
 # Prerequisites for this to work:
-#   1. Google (or your IdP) is registered as an Identity Provider in your
-#      Databricks account (Account Console → Settings → Identity Providers)
-#   2. The user's email in the IdP matches a Databricks user
-#   3. The SP is configured as an OAuth app allowed to perform token exchange
+#   1. An account federation policy that trusts your IdP (account admin, one-time):
+#        databricks account federation-policy create --json '{"oidc_policy": {
+#          "issuer": "https://accounts.google.com",
+#          "audiences": ["<your Google OAuth client ID>"],
+#          "subject_claim": "email"}}'
+#   2. The token's subject_claim value (here: email) equals a Databricks username
 #
 # For this demo, replace with a real Google ID token to test end-to-end:
 USER_ID_TOKEN = "<PASTE_A_GOOGLE_ID_TOKEN_HERE>"  # jwt from Google Sign-In
 
 # --- Step 2: Exchange user's IdP token for a Databricks OBO token ---
-# Same endpoint as M2M, but grant_type = token-exchange.
-# The SP authenticates the REQUEST (confidential client), but the RESULTING
-# token carries the USER's identity — not the SP's.
+# Same endpoint as M2M, but grant_type = token-exchange. Databricks checks the JWT
+# against the federation policy (issuer, signature, audience, expiry), maps the
+# subject_claim to a user, and returns a token for that user. The token expires
+# with the JWT and has no refresh token: exchange a fresh ID token when it does.
 token_url = f"{WORKSPACE_URL}/oidc/v1/token"
 
 obo_response = requests.post(
@@ -179,16 +182,19 @@ obo_response = requests.post(
     data={
         "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
         "subject_token": USER_ID_TOKEN,
-        "subject_token_type": "urn:ietf:params:oauth:token-type:id_token",
+        "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
         "scope": "all-apis",
     },
-    auth=(SP_CLIENT_ID, SP_CLIENT_SECRET),  # SP = confidential client
 )
 
-# In production, handle errors gracefully (expired token, unlinked user, etc.)
+# In production, handle errors gracefully (expired token, no matching policy or user → 400 invalid_grant)
 obo_response.raise_for_status()
 user_access_token = obo_response.json()["access_token"]
-print("OBO token obtained — all actions attributed to end user.")
+
+# Verify whose identity the token carries (should be the end user, not an SP)
+me = requests.get(f"{WORKSPACE_URL}/api/2.0/preview/scim/v2/Me",
+                  headers={"Authorization": f"Bearer {user_access_token}"})
+print("OBO token obtained — runs as:", me.json().get("userName"))
 
 # --- Step 3: Query the LLM as the user ---
 # Identical to Path 1, but the token carries user identity.

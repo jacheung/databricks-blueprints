@@ -33,8 +33,8 @@ from google.adk.agents import LlmAgent
 from google.adk.models.google_llm import Gemini
 
 # --- Config ---
-SP_CLIENT_ID = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-SP_CLIENT_SECRET = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+SP_CLIENT_ID = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_ID")
+SP_CLIENT_SECRET = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_SECRET")
 WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.com"
 MPS_MODEL = "gemini-2.5-flash"
 MPS_ENDPOINT = "serverless_sandbox_k030aj_catalog.jon_cheung.gcp-mps-v3"
@@ -152,8 +152,8 @@ _gateway_http_client = httpx.AsyncClient(
 )
 
 # --- Config ---
-SP_CLIENT_ID = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_ID")
-SP_CLIENT_SECRET = dbutils.secrets.get(scope="gemini-scopes", key="CLIENT_SECRET")
+SP_CLIENT_ID = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_ID")
+SP_CLIENT_SECRET = dbutils.secrets.get(scope="ai-gateway-auth-patterns", key="CLIENT_SECRET")
 WORKSPACE_URL = "https://fe-sandbox-serverless-sandbox-k030aj.cloud.databricks.com"
 MODEL_NAME = "main.default.gemini-3-5"
 REQUEST_TAGS = {"use_case": "circana", "adk_version": google.adk.__version__}
