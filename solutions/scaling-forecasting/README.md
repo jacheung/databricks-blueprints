@@ -38,6 +38,12 @@ What we found with Prophet on serverless (10 groups × 50k hourly rows, then 100
 - **Slim models keep the table small.** Prophet's `model_to_json` embeds the training history and the in-sample trend, about 8.3 MB per model at 50k rows. Forecasting never reads either. Dropping them gives 5–8 KB per model with bit-identical forecasts, so 100k models take about 510 MB.
 - **Online and offline agree.** The endpoint's forecast matched `score_batch` for the same group (`yhat` within 1e-6). Round trips from a laptop took 346–815 ms at 100k groups.
 
+### The feature store does the join
+
+Callers send only the group key and horizon. Because the router was logged with `fe.log_model(training_set=...)`, it carries a feature spec, and whichever host runs it (`fe.score_batch` offline, a Model Serving endpoint online) looks up that group's `model_json` and adds it to the row before `predict`. Neither side writes join code.
+
+![Two halves, offline batch scoring above and online real-time serving below, with the registered model in Unity Catalog between them. In each half, an input of keys only (group_name, horizon) enters the host, fe.score_batch offline and a Model Serving endpoint online, where an automatic join looks up each group's model_json, from the Delta feature table offline or the Lakebase online store online, producing rows of group_name, horizon and model_json. The router's predict then returns forecasts per group. The registered model's feature spec drives both joins and its router code runs both predicts](docs/lookup.svg)
+
 ## Three harnesses
 
 The three paths are ready-made harnesses. All three start from one table of per-group series (`ds`, `group_name`, `y`). Each is one notebook you can run on its own:
@@ -115,6 +121,6 @@ Call the path 3 endpoint with only the group and horizon:
 | `lib/router_model.py` | Router model (MLflow models-from-code) with an LRU cache of loaded models |
 | `lib/requirements.txt` | Model library pins, installed by the notebooks and packaged with the router |
 | `docs/harness-guide.md`, `docs/bring-your-own-model.md` | The longer guides |
-| `docs/scaling.svg`, `docs/paths.svg` | The diagrams above; each is rebuilt by its `docs/make_*.py` |
+| `docs/scaling.svg`, `docs/paths.svg`, `docs/lookup.svg` | The diagrams above; each is rebuilt by its `docs/make_*.py` |
 
 Maintainers: `databricks.yml` and `resources/` run each path as a job (`databricks bundle run no_save|save_offline|save_online`), `tests/` holds the unit tests for `lib/` (`pytest tests`), and `docs/make_*.py` rebuild the diagrams.
