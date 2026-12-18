@@ -118,6 +118,63 @@ resources users shouldn't touch directly, such as writing app logs to a table.
 
 ---
 
+## After the gateway: LLMs and MCPs
+
+Both routes end with the same thing: a Databricks token for the SP or the user. That token works for LLMs and MCPs
+alike; only the URL you call changes. What differs is whether the call goes through the gateway, and whether your
+caller's identity goes any further.
+
+![Your app sends its Databricks token to AI Gateway, which applies service policies (Beta), rate limits, guardrails and usage tracking, then routes to LLMs or MCP services. For LLMs you call a Model Service, which splits traffic and falls back across partner models (Claude, GPT, Gemini), which reach the model provider with Databricks' key and contract, and open-source models, which run on Databricks; it can also route to a Model Provider Service. You can also call a Model Provider Service directly; it reaches the same model providers (OpenAI, Anthropic, Google, Azure, AWS) with your own key and contract. Databricks MCPs in system.ai reach Unity Catalog as the caller. Databricks connectors in system.ai (GitHub, Slack, Atlassian, …) reach the MCP provider per user only. An external MCP you register reaches the same providers with a shared connection or with each user's own account. Called directly, with the same token and no gateway policies: workspace MCP endpoints (Genie Agent, AI Search, UC functions) reach Unity Catalog as the caller, and a custom MCP on Databricks Apps calls downstream as the caller (user authorization) or as the app's SP (app authorization)](docs/destinations.svg)
+
+**Behind the gateway** are Unity Catalog securables, listed per schema with
+`databricks ai-gateway list-model-services | list-model-provider-services | list-mcp-services --parent schemas/<catalog>.<schema>`.
+The built-ins live in `system.ai`; the ones you create live in your own schemas. A list only returns services you
+can access.
+
+For LLMs you call a **Model Service** or a **Model Provider Service**, for example
+`POST https://<workspace>/ai-gateway/mlflow/v1/chat/completions` with `"model": "system.ai.claude-haiku-5-5"`.
+A Model Service routes each request to one or more destinations, with traffic splitting and fallbacks (up to 10
+primary and 5 fallback destinations): Databricks' foundation models, your provisioned-throughput endpoints, or
+a Model Provider Service. A Model Provider Service holds the credential for an external provider; callers can query
+it directly through the gateway, or a Model Service can route to it.
+
+Pay-per-token vs. provisioned throughput is a billing and capacity choice, not an identity one: pay-per-token runs on
+capacity Databricks manages and bills per token, provisioned throughput on a Model Serving endpoint you deploy
+(adding one as a destination needs `CAN_MANAGE` on it).
+
+| Destination | Past the gateway, the call runs as | Set by |
+|---|---|---|
+| **Model Service → partner models** (`system.ai.claude-sonnet-5-5`, `gpt-5-5`, `gemini-3-5-flash`, …) | Databricks' key and contract: Databricks operates these in a private tenant on the provider's platform (for example, Claude on Amazon Bedrock), and you pay Databricks. The provider never sees your token or your user; for Claude, Anthropic has no access to your prompts or responses. | Databricks |
+| **Model Service → open-source models** (`system.ai.gpt-oss-120b`, `meta-llama-3-1-8b-instruct`, …, or your fine-tuned model) | Nothing further: the model runs on Databricks | — |
+| **Model Provider Service**, called directly or as a Model Service destination: OpenAI, Azure OpenAI, Anthropic, Amazon Bedrock, Microsoft Foundry, Google Gemini Enterprise, custom | Your own key (or a UC service credential) and contract: the provider bills you. One shared identity at the provider. | The Model Provider Service's credential |
+| **Databricks MCPs** in `system.ai`: `genie_one_mcp`, `dbsql`, `sandbox`, `web_search`, plus `lakehouse` (present in workspaces, not yet in the docs) | The caller. `dbsql` uses the caller's UC and warehouse permissions. | Your route (SP or OBO) |
+| **Databricks connectors** in `system.ai` (`github`, `slack`, `atlassian`, `asana`, `google_drive`, `google_calendar`, `gmail`, `microsoft_365`, `powerbi`, `tableau`) | Each user's own provider account: users sign in (the **Login** button) the first time a tool needs it. The backing connection is system-owned with a per-user (`OAUTH_U2M_MAPPING`) credential, so there's no shared option. For shared access, register the provider's MCP server yourself (next rows). | Databricks |
+| **External MCP** you register, shared connection | One provider account: a bearer key, OAuth M2M, or OAuth U2M Shared (one person signs in for everyone) | Your UC connection's auth type |
+| **External MCP** you register, per-user connection | Each user's own provider account: OAuth U2M Per User or Dynamic Client Registration. Users sign in once at `https://<workspace>/mcp-service-login?name=<catalog>.<schema>.<service>`. | Your UC connection's auth type |
+
+An external MCP never receives your Databricks token: the gateway sends the credential from the UC connection instead.
+Gateway MCP services are called at `https://<workspace>/ai-gateway/mcp-services/<catalog>.<schema>.<service>` and
+must speak Streamable HTTP (SSE-only and stdio servers can't be registered).
+
+**Called directly** (not behind the gateway: no MCP-level grants, policies or guardrails, and no gateway usage
+tracking; access comes only from permissions on the underlying resource):
+
+| Destination | The call runs as | Set by |
+|---|---|---|
+| **Workspace MCP endpoints** (Managed MCP Servers preview, enabled by a workspace admin): Genie Agent `/api/2.0/mcp/genie/{id}`, AI Search `/api/2.0/mcp/ai-search/{catalog}/{schema}/{index}`, UC functions `/api/2.0/mcp/functions/{catalog}/{schema}/{function}`, legacy SQL `/api/2.0/mcp/sql` | The caller | Your route (SP or OBO) |
+| **Custom MCP on Databricks Apps**, at the app's URL | The caller (user authorization) or the app's SP (app authorization) | The app's authorization setting. Apps need an OAuth token: PATs don't work. |
+
+Genie One (`system.ai.genie_one_mcp`, behind the gateway) and a Genie Agent (`/api/2.0/mcp/genie/{id}`, called
+directly) are different services.
+
+So OBO gives you per-user rate limits and usage tracking for everything behind the gateway, and per-user identity past
+it only where a table says "the caller" or "each user's own provider account".
+
+`03_obo_llm_and_mcp` runs this with one OBO token: an LLM calls the tools of `system.ai.atlassian` through the
+gateway, and it shows how to handle the gateway's MCP error codes (provider sign-in, no permission, blocked, approval).
+
+---
+
 ## Notebooks in This Folder
 
 | Notebook | Description |
@@ -126,3 +183,4 @@ resources users shouldn't touch directly, such as writing app logs to a table.
 | `02_sp_obo_auth_patterns` | M2M paths with the OpenAI SDK and LangChain, and the OBO token exchange (Path 3) |
 | `02b_google_adk_via_sp` | Google ADK agent accessing AI Gateway via SP |
 | `02c_obo_entra_id` | OBO with Microsoft Entra ID: token exchange on AWS/GCP (A) and Entra's OBO flow on Azure (B) |
+| `03_obo_llm_and_mcp` | One OBO token for an LLM and an MCP: a tool-calling loop over `system.ai.atlassian`, with the gateway's MCP error codes |
