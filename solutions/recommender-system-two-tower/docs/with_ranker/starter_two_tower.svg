@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 996" width="1160" height="996" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<style>
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(data:font/woff2;base64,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) format("woff2"); }
+.t { font-family: "DM Sans", -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; }
+.flow { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+</style>
+<marker id="vec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#618794"/></marker>
+</defs>
+<rect width="1160" height="996" fill="#FFFFFF"/>
+<text x="30.0" y="38" class="t" style="font-size: 20px" fill="#1B3139" text-anchor="start">Starter recommender: two-tower retrieval, then a ranker</text>
+<text x="30" y="62" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="start">Hypothetical feature set for personalized recommendations; each box is a feature group, colored by its source</text>
+<rect x="960" y="22" width="26" height="16" rx="4" fill="#618794" fill-opacity="0.12" stroke="#618794" stroke-width="2"/>
+<text x="996.0" y="35" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Request-time</text>
+<rect x="960" y="44" width="26" height="16" rx="4" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="996.0" y="57" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Delta batch (daily)</text>
+<rect x="960" y="66" width="26" height="16" rx="4" fill="#4299E0" fill-opacity="0.12" stroke="#4299E0" stroke-width="2"/>
+<text x="996.0" y="79" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Real-time session</text>
+<rect x="390.0" y="295" width="380" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="480.4" y="324.0" class="t" fill="#1B3139" text-anchor="start">Similarity search: top 200</text>
+<text x="580.0" y="347.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">nearest item vectors to the user vector</text>
+<rect x="20" y="90" width="1120" height="165" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="40.0" y="120" class="t" fill="#1B3139" text-anchor="start">RANKER</text>
+<text x="1120" y="120" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">run per request on each candidate</text>
+<rect x="430.0" y="138" width="300" height="82" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="498.8" y="167.0" class="t" fill="#1B3139" text-anchor="start">Ranker: GBDT or DCN</text>
+<text x="580.0" y="190.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">one score per candidate → top 10 to the app</text>
+<text x="580.0" y="207.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">labels: click &lt; cart &lt; purchase</text>
+<path d="M56 139.0 H389.0 A16 16 0 0 1 405.0 155.0 V203.0 A16 16 0 0 1 389.0 219.0 H56 A16 16 0 0 1 40 203.0 V155.0 A16 16 0 0 1 56 139.0 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="56.0" y="165.0" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Fresh item features</text>
+<text x="389.0" y="165.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">online store · daily</text>
+<text x="56" y="189.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">7-day popularity · conversion rate</text>
+<text x="56" y="207.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">recency · days since listed</text>
+<path d="M771.0 139.0 H1104.0 A16 16 0 0 1 1120.0 155.0 V203.0 A16 16 0 0 1 1104.0 219.0 H771.0 A16 16 0 0 1 755.0 203.0 V155.0 A16 16 0 0 1 771.0 139.0 Z" fill="#4299E0" fill-opacity="0.12" stroke="#4299E0" stroke-width="2"/>
+<text x="771.0" y="165.0" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">User × candidate</text>
+<text x="1104.0" y="165.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">computed per pair</text>
+<text x="771.0" y="189.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">category viewed this session? · in stock now</text>
+<text x="771.0" y="207.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">price ÷ session avg · already viewed / bought</text>
+<path d="M405.0 179.0 H426.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<path d="M755.0 179.0 H734.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<path d="M580.0 295 V224" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<text x="590.0" y="279.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="start">200 candidates + retrieval score</text>
+<rect x="20" y="390" width="540" height="576" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="40.0" y="948" class="t" fill="#1B3139" text-anchor="start">ITEM TOWER</text>
+<text x="540" y="948" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">run in batch → index of item vectors</text>
+<rect x="600" y="390" width="540" height="576" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="620.0" y="948" class="t" fill="#1B3139" text-anchor="start">USER TOWER</text>
+<text x="1120" y="948" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">run per request at serving</text>
+<rect x="35" y="405" width="510" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="226.4" y="434.0" class="t" fill="#1B3139" text-anchor="start">Item embedding</text>
+<text x="290.0" y="457.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">item features → one vector</text>
+<path d="M51.0 500 H529.0 A16 16 0 0 1 545.0 516 V546 A16 16 0 0 1 529.0 562 H51.0 A16 16 0 0 1 35.0 546 V516 A16 16 0 0 1 51.0 500 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="51.0" y="526" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Item ID</text>
+<text x="529.0" y="526" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">product table key</text>
+<text x="51.0" y="550" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">product_id → a learned vector per item</text>
+<path d="M51.0 576 H529.0 A16 16 0 0 1 545.0 592 V640 A16 16 0 0 1 529.0 656 H51.0 A16 16 0 0 1 35.0 640 V592 A16 16 0 0 1 51.0 576 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="51.0" y="602" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Catalog attributes</text>
+<text x="529.0" y="602" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">product table</text>
+<text x="51.0" y="626" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">category L1 · L2 · L3, brand → learned embeddings</text>
+<text x="51.0" y="644" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">log price · price position within category</text>
+<path d="M51.0 670 H529.0 A16 16 0 0 1 545.0 686 V734 A16 16 0 0 1 529.0 750 H51.0 A16 16 0 0 1 35.0 734 V686 A16 16 0 0 1 51.0 670 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="51.0" y="696" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Content</text>
+<text x="529.0" y="696" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">precomputed embeddings</text>
+<text x="51.0" y="720" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">title + description → text embedding</text>
+<text x="51.0" y="738" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">product image → image embedding (optional)</text>
+<path d="M290.0 500 V474" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<path d="M290.0 405 V327.5 H386.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<rect x="615" y="405" width="510" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="806.5" y="434.0" class="t" fill="#1B3139" text-anchor="start">User embedding</text>
+<text x="870.0" y="457.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">user features → one vector</text>
+<path d="M631.0 500 H1109.0 A16 16 0 0 1 1125.0 516 V582 A16 16 0 0 1 1109.0 598 H631.0 A16 16 0 0 1 615.0 582 V516 A16 16 0 0 1 631.0 500 Z" fill="#4299E0" fill-opacity="0.12" stroke="#4299E0" stroke-width="2"/>
+<text x="631.0" y="526" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Session intent</text>
+<text x="1109.0" y="526" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">clickstream · this session</text>
+<text x="631.0" y="550" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">last 20 viewed items</text>
+<text x="631.0" y="568" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">categories viewed this session → embedding</text>
+<text x="631.0" y="586" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">views · carts · avg price viewed</text>
+<path d="M631.0 612 H1109.0 A16 16 0 0 1 1125.0 628 V694 A16 16 0 0 1 1109.0 710 H631.0 A16 16 0 0 1 615.0 694 V628 A16 16 0 0 1 631.0 612 Z" fill="#618794" fill-opacity="0.12" stroke="#618794" stroke-width="2"/>
+<text x="631.0" y="638" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Request context</text>
+<text x="1109.0" y="638" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">sent by the app</text>
+<text x="631.0" y="662" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">cart items</text>
+<text x="631.0" y="680" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">current page / product · device · channel</text>
+<text x="631.0" y="698" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">hour of day · day of week → sin / cos</text>
+<path d="M631.0 724 H1109.0 A16 16 0 0 1 1125.0 740 V806 A16 16 0 0 1 1109.0 822 H631.0 A16 16 0 0 1 615.0 806 V740 A16 16 0 0 1 631.0 724 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="631.0" y="750" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Purchase history</text>
+<text x="1109.0" y="750" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">orders table · daily</text>
+<text x="631.0" y="774" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">last 50 purchases</text>
+<text x="631.0" y="792" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">top categories and brands bought, last 90 days</text>
+<text x="631.0" y="810" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">avg order value tier</text>
+<path d="M631.0 836 H1109.0 A16 16 0 0 1 1125.0 852 V900 A16 16 0 0 1 1109.0 916 H631.0 A16 16 0 0 1 615.0 900 V852 A16 16 0 0 1 631.0 836 Z" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="631.0" y="862" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="start">Profile</text>
+<text x="1109.0" y="862" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="end">customer table · daily</text>
+<text x="631.0" y="886" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">region · age band · tenure · loyalty tier</text>
+<text x="631.0" y="904" font-size="12" font-weight="400" fill="#1B3139" text-anchor="start">anonymous visitors: session + request only</text>
+<path d="M870.0 500 V474" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+<path d="M870.0 405 V327.5 H774.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#vec)"/>
+</svg>

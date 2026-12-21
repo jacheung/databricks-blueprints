@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 460" width="1400" height="460" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<style>
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(data:font/woff2;base64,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) format("woff2"); }
+.t { font-family: "DM Sans", -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; }
+.flow { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+</style>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#618794"/></marker>
+</defs>
+<rect width="1400" height="460" fill="#FFFFFF"/>
+<text x="30.0" y="38" class="t" style="font-size: 20px" fill="#1B3139" text-anchor="start">One request, one automatic join: the app sends keys, the endpoint fetches the rest</text>
+<text x="30" y="62" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="start">Starter recommender, retrieval only (no ranker)</text>
+<rect x="1150" y="14" width="26" height="14" rx="4" fill="#618794" fill-opacity="0.12" stroke="#618794" stroke-width="2"/>
+<text x="1186.0" y="25" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Request-time</text>
+<rect x="1150" y="33" width="26" height="14" rx="4" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="1186.0" y="44" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Delta batch (daily)</text>
+<rect x="1150" y="52" width="26" height="14" rx="4" fill="#4299E0" fill-opacity="0.12" stroke="#4299E0" stroke-width="2"/>
+<text x="1186.0" y="63" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Real-time session</text>
+<rect x="1150" y="71" width="26" height="14" rx="4" fill="none" stroke="#8A9BA3" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1186.0" y="82" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Lookup key (not a model input)</text>
+<rect x="20" y="96" width="1360" height="170" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="40.0" y="126" class="t" fill="#FF3621" text-anchor="start"></text>
+<text x="1360.0" y="126" class="t" fill="#1B3139" text-anchor="end">Retrieval endpoint · user tower</text>
+<rect x="41" y="188.0" width="73" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="77.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">session_id</text>
+<rect x="40" y="211.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="77.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="116" y="188.0" width="68" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="150.0" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">user_id</text>
+<rect x="115" y="211.0" width="70" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="150.0" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">u_1042</text>
+<rect x="186" y="188.0" width="83" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2"/>
+<text x="227.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">cart_ids</text>
+<rect x="185" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="227.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[311, 87]</text>
+<rect x="271" y="188.0" width="43" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2"/>
+<text x="292.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">hour</text>
+<rect x="270" y="211.0" width="45" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="292.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">14</text>
+<text x="177.5" y="175.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">what the app sends</text>
+<rect x="347" y="140" width="711" height="114" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="357.0" y="162" class="t" style="font-size: 14px" fill="#1B3139" text-anchor="start">Automatic join</text>
+<rect x="355" y="178.5" width="190" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<image x="376.0" y="189.5" width="24.0" height="24.0" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0yMi4xNSA5Mi43Njk5QzIyLjE1IDEwMS44NiA0Ni4yNiAxMDkuMjMgNzUuOTkgMTA5LjIzQzEwNS43MiAxMDkuMjMgMTI5LjgzIDEwMS44NiAxMjkuODMgOTIuNzY5OVY3My41NDk5QzEyOS44MyA4Mi42Mzk5IDEwNS43MiA5MC4wMDk5IDc1Ljk5IDkwLjAwOTlDNDYuMjYgOTAuMDA5OSAyMi4xNSA4Mi42Mzk5IDIyLjE1IDczLjU0OTlWNTcuMTA5OSIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik00MS4wNCAzNS41MzAyQzQ0LjM3NTggMzUuNTMwMiA0Ny4wOCAzMi44MjYgNDcuMDggMjkuNDkwMkM0Ny4wOCAyNi4xNTQ0IDQ0LjM3NTggMjMuNDUwMiA0MS4wNCAyMy40NTAyQzM3LjcwNDIgMjMuNDUwMiAzNSAyNi4xNTQ0IDM1IDI5LjQ5MDJDMzUgMzIuODI2IDM3LjcwNDIgMzUuNTMwMiA0MS4wNCAzNS41MzAyWiIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik02NS40MiA1OC40MzAxQzY4Ljc1NTggNTguNDMwMSA3MS40NiA1NS43MjU5IDcxLjQ2IDUyLjM5MDFDNzEuNDYgNDkuMDU0MyA2OC43NTU4IDQ2LjM1MDEgNjUuNDIgNDYuMzUwMUM2Mi4wODQyIDQ2LjM1MDEgNTkuMzggNDkuMDU0MyA1OS4zOCA1Mi4zOTAxQzU5LjM4IDU1LjcyNTkgNjIuMDg0MiA1OC40MzAxIDY1LjQyIDU4LjQzMDFaIiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTg1LjU1IDMwLjE2MDFDODguODg1OCAzMC4xNjAxIDkxLjU5IDI3LjQ1NTkgOTEuNTkgMjQuMTIwMUM5MS41OSAyMC43ODQzIDg4Ljg4NTggMTguMDgwMSA4NS41NSAxOC4wODAxQzgyLjIxNDIgMTguMDgwMSA3OS41MSAyMC43ODQzIDc5LjUxIDI0LjEyMDFDNzkuNTEgMjcuNDU1OSA4Mi4yMTQyIDMwLjE2MDEgODUuNTUgMzAuMTYwMVoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTEzLjU0IDQ3LjYwOThDMTE2Ljg3NiA0Ny42MDk4IDExOS41OCA0NC45MDU2IDExOS41OCA0MS41Njk4QzExOS41OCAzOC4yMzQgMTE2Ljg3NiAzNS41Mjk4IDExMy41NCAzNS41Mjk4QzExMC4yMDQgMzUuNTI5OCAxMDcuNSAzOC4yMzQgMTA3LjUgNDEuNTY5OEMxMDcuNSA0NC45MDU2IDExMC4yMDQgNDcuNjA5OCAxMTMuNTQgNDcuNjA5OFoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNNDkuNzkgMzcuOTM5OUw2MC45OCA0OC4yODk5IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTczLjEyIDQxLjU2OThMODIuMDUgMjkuMDI5OCIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik05Ni4zNiAzMC41Mjk4TDEwOC4zOCAzNy42NDk4IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTEyNS44MyA0OC45NTk3QzEyOC40MSA1MC44ODk3IDEyOS44NCA1Mi45ODk3IDEyOS44NCA1NS4xOTk3QzEyOS44NCA2NC4yODk3IDEwNS43MyA3MS42NTk3IDc2IDcxLjY1OTdDNDYuMjcgNzEuNjU5NyAyMi4xNiA2NC4yODk3IDIyLjE2IDU1LjE5OTdDMjIuMTYgNTAuMTg5NyAyOS40OSA0NS42OTk3IDQxLjA1IDQyLjY3OTciIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTI5LjgzIDExMS45OUMxMjkuODMgMTIxLjA4IDEwNS43MiAxMjguNDUgNzUuOTkgMTI4LjQ1QzQ2LjI1IDEyOC40NSAyMi4xNSAxMjEuMDggMjIuMTUgMTExLjk5VjkyLjc3IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPC9zdmc+Cg=="/>
+<text x="408.0" y="207.5" class="t" fill="#1B3139" text-anchor="start">Feature lookup</text>
+<text x="450.0" y="230.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">by session_id + user_id</text>
+<rect x="586" y="188.0" width="73" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="622.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">session_id</text>
+<rect x="585" y="211.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="622.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="660" y="187.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="675.0" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="660" y="211.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="675.0" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="691" y="188.0" width="93" height="22" fill="#4299E0" fill-opacity="0.18" stroke="#4299E0" stroke-width="2"/>
+<text x="737.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">last_viewed</text>
+<rect x="690" y="211.0" width="95" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="737.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[512, 77, …]</text>
+<rect x="786" y="188.0" width="83" height="22" fill="#4299E0" fill-opacity="0.18" stroke="#4299E0" stroke-width="2"/>
+<text x="827.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">sess_cats</text>
+<rect x="785" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="827.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[shoes, …]</text>
+<rect x="871" y="188.0" width="83" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="912.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">bought_90d</text>
+<rect x="870" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="912.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[903, 41, …]</text>
+<rect x="956" y="188.0" width="93" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="1002.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">profile</text>
+<rect x="955" y="211.0" width="95" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1002.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">{west, 25–34}</text>
+<text x="817.5" y="175.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">what the user tower receives</text>
+<rect x="1090" y="178.5" width="190" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="1143.0" y="207.5" class="t" fill="#1B3139" text-anchor="start">User tower</text>
+<text x="1185.0" y="230.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">→ Vector Search top 10</text>
+<path d="M315 211 H351" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M545 211 H581" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M1050 211 H1086" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="1120.0" y="316.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1157.5" y="332.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">product_id</text>
+<rect x="1120.0" y="340.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1157.5" y="356.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">512</text>
+<rect x="1120.0" y="364.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1157.5" y="380.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">77</text>
+<rect x="1120.0" y="388.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1157.5" y="404.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">903</text>
+<rect x="1120.0" y="412.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1157.5" y="428.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="1195.0" y="316.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1222.5" y="332.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">score</text>
+<rect x="1195.0" y="340.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1222.5" y="356.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.83</text>
+<rect x="1195.0" y="364.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1222.5" y="380.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.79</text>
+<rect x="1195.0" y="388.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1222.5" y="404.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.77</text>
+<rect x="1195.0" y="412.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1222.5" y="428.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<text x="1185.0" y="304.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">top 10 to the app</text>
+<path d="M1185.0 243.5 V288.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="490.0" y="343.5" width="240" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<image x="509.6" y="354.5" width="24.0" height="24.0" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00NDggMzA1Ljk1NEg0NDcuOTk0QzQxOS40OCAzMTUuNTQzIDM4Ni44NDIgMzIxLjAyMiAzNTIgMzIxLjAyMkMzMTcuMTU4IDMyMS4wMjIgMjg0LjQ4NCAzMTUuNTQzIDI1Ni4wMDYgMzA1Ljk1NEg2NFYyMDMuODg3SDQ0OFYzMDUuOTU0Wk0xNjAgMjkwLjI1MUMxMjUuMTU2IDI5MC4yNTEgOTIuNTE1NSAyOTUuOTYxIDY0IDMwNS45NTNIMjU2QzIyNy41MiAyOTUuOTYxIDE5NC44NDQgMjkwLjI1MSAxNjAgMjkwLjI1MVoiIGZpbGw9IiNGQUJGQkEiLz4KPHBhdGggZD0iTTE2MC40NTEgMzI3Ljc4N0MxOTUuMTMyIDMyNy43ODcgMjI3LjY1NSAzMzIuOTg2IDI1Ni4wMDEgMzQyLjA4NUgyNTZDMjg0LjM0NiAzNTEuMTg0IDMxNi44NjggMzU2LjM4MyAzNTEuNTQ5IDM1Ni4zODNDMzg1LjE0NiAzNTYuMzgzIDQxNi42ODQgMzUxLjUwNCA0NDQuNDI2IDM0Mi45MjdMNDQ3LjA5OSAzNDIuMDg1SDQ0OFY0NDcuOTk5SDY0VjM0Mi4wODVINjQuOTAyM0M5My4yODM5IDMzMi45ODYgMTI1Ljc3MSAzMjcuNzg3IDE2MC40NTEgMzI3Ljc4N1oiIGZpbGw9IiNGRjVGNDYiLz4KPHJlY3QgeD0iNjQiIHk9IjY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjEwNS45MTQiIGZpbGw9IiNGQUJGQkEiLz4KPC9zdmc+Cg=="/>
+<text x="541.6" y="372.5" class="t" fill="#1B3139" text-anchor="start">Lakebase online store</text>
+<text x="610.0" y="395.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">session · history · profile</text>
+<path d="M490.0 376.0 H450.0 V247.5" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+</svg>

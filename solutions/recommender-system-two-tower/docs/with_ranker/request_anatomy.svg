@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 630" width="1400" height="630" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<style>
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(data:font/woff2;base64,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) format("woff2"); }
+.t { font-family: "DM Sans", -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; }
+.flow { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+</style>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#618794"/></marker>
+</defs>
+<rect width="1400" height="630" fill="#FFFFFF"/>
+<text x="30.0" y="38" class="t" style="font-size: 20px" fill="#1B3139" text-anchor="start">One request, two automatic joins: once per user, then once per candidate</text>
+<text x="30" y="62" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="start">Starter recommender, ranker as its own endpoint. The app sends keys; the endpoints fetch the rest.</text>
+<rect x="1150" y="14" width="26" height="14" rx="4" fill="#618794" fill-opacity="0.12" stroke="#618794" stroke-width="2"/>
+<text x="1186.0" y="25" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Request-time</text>
+<rect x="1150" y="33" width="26" height="14" rx="4" fill="#FFAB00" fill-opacity="0.12" stroke="#FFAB00" stroke-width="2"/>
+<text x="1186.0" y="44" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Delta batch (daily)</text>
+<rect x="1150" y="52" width="26" height="14" rx="4" fill="#4299E0" fill-opacity="0.12" stroke="#4299E0" stroke-width="2"/>
+<text x="1186.0" y="63" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Real-time session</text>
+<rect x="1150" y="71" width="26" height="14" rx="4" fill="none" stroke="#8A9BA3" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1186.0" y="82" class="t" style="font-size: 13px" fill="#1B3139" text-anchor="start">Lookup key (not a model input)</text>
+<rect x="20" y="96" width="1360" height="170" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="40.0" y="126" class="t" fill="#FF3621" text-anchor="start"></text>
+<text x="1360.0" y="126" class="t" fill="#1B3139" text-anchor="end">Retrieval endpoint · user tower</text>
+<rect x="41" y="188.0" width="73" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="77.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">session_id</text>
+<rect x="40" y="211.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="77.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="116" y="188.0" width="68" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="150.0" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">user_id</text>
+<rect x="115" y="211.0" width="70" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="150.0" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">u_1042</text>
+<rect x="186" y="188.0" width="83" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2"/>
+<text x="227.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">cart_ids</text>
+<rect x="185" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="227.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[311, 87]</text>
+<rect x="271" y="188.0" width="43" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2"/>
+<text x="292.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">hour</text>
+<rect x="270" y="211.0" width="45" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="292.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">14</text>
+<text x="177.5" y="175.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">what the app sends</text>
+<rect x="347" y="140" width="711" height="114" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="357.0" y="162" class="t" style="font-size: 14px" fill="#1B3139" text-anchor="start">Automatic join</text>
+<rect x="355" y="178.5" width="190" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<image x="376.0" y="189.5" width="24.0" height="24.0" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0yMi4xNSA5Mi43Njk5QzIyLjE1IDEwMS44NiA0Ni4yNiAxMDkuMjMgNzUuOTkgMTA5LjIzQzEwNS43MiAxMDkuMjMgMTI5LjgzIDEwMS44NiAxMjkuODMgOTIuNzY5OVY3My41NDk5QzEyOS44MyA4Mi42Mzk5IDEwNS43MiA5MC4wMDk5IDc1Ljk5IDkwLjAwOTlDNDYuMjYgOTAuMDA5OSAyMi4xNSA4Mi42Mzk5IDIyLjE1IDczLjU0OTlWNTcuMTA5OSIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik00MS4wNCAzNS41MzAyQzQ0LjM3NTggMzUuNTMwMiA0Ny4wOCAzMi44MjYgNDcuMDggMjkuNDkwMkM0Ny4wOCAyNi4xNTQ0IDQ0LjM3NTggMjMuNDUwMiA0MS4wNCAyMy40NTAyQzM3LjcwNDIgMjMuNDUwMiAzNSAyNi4xNTQ0IDM1IDI5LjQ5MDJDMzUgMzIuODI2IDM3LjcwNDIgMzUuNTMwMiA0MS4wNCAzNS41MzAyWiIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik02NS40MiA1OC40MzAxQzY4Ljc1NTggNTguNDMwMSA3MS40NiA1NS43MjU5IDcxLjQ2IDUyLjM5MDFDNzEuNDYgNDkuMDU0MyA2OC43NTU4IDQ2LjM1MDEgNjUuNDIgNDYuMzUwMUM2Mi4wODQyIDQ2LjM1MDEgNTkuMzggNDkuMDU0MyA1OS4zOCA1Mi4zOTAxQzU5LjM4IDU1LjcyNTkgNjIuMDg0MiA1OC40MzAxIDY1LjQyIDU4LjQzMDFaIiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTg1LjU1IDMwLjE2MDFDODguODg1OCAzMC4xNjAxIDkxLjU5IDI3LjQ1NTkgOTEuNTkgMjQuMTIwMUM5MS41OSAyMC43ODQzIDg4Ljg4NTggMTguMDgwMSA4NS41NSAxOC4wODAxQzgyLjIxNDIgMTguMDgwMSA3OS41MSAyMC43ODQzIDc5LjUxIDI0LjEyMDFDNzkuNTEgMjcuNDU1OSA4Mi4yMTQyIDMwLjE2MDEgODUuNTUgMzAuMTYwMVoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTEzLjU0IDQ3LjYwOThDMTE2Ljg3NiA0Ny42MDk4IDExOS41OCA0NC45MDU2IDExOS41OCA0MS41Njk4QzExOS41OCAzOC4yMzQgMTE2Ljg3NiAzNS41Mjk4IDExMy41NCAzNS41Mjk4QzExMC4yMDQgMzUuNTI5OCAxMDcuNSAzOC4yMzQgMTA3LjUgNDEuNTY5OEMxMDcuNSA0NC45MDU2IDExMC4yMDQgNDcuNjA5OCAxMTMuNTQgNDcuNjA5OFoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNNDkuNzkgMzcuOTM5OUw2MC45OCA0OC4yODk5IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTczLjEyIDQxLjU2OThMODIuMDUgMjkuMDI5OCIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik05Ni4zNiAzMC41Mjk4TDEwOC4zOCAzNy42NDk4IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTEyNS44MyA0OC45NTk3QzEyOC40MSA1MC44ODk3IDEyOS44NCA1Mi45ODk3IDEyOS44NCA1NS4xOTk3QzEyOS44NCA2NC4yODk3IDEwNS43MyA3MS42NTk3IDc2IDcxLjY1OTdDNDYuMjcgNzEuNjU5NyAyMi4xNiA2NC4yODk3IDIyLjE2IDU1LjE5OTdDMjIuMTYgNTAuMTg5NyAyOS40OSA0NS42OTk3IDQxLjA1IDQyLjY3OTciIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTI5LjgzIDExMS45OUMxMjkuODMgMTIxLjA4IDEwNS43MiAxMjguNDUgNzUuOTkgMTI4LjQ1QzQ2LjI1IDEyOC40NSAyMi4xNSAxMjEuMDggMjIuMTUgMTExLjk5VjkyLjc3IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPC9zdmc+Cg=="/>
+<text x="408.0" y="207.5" class="t" fill="#1B3139" text-anchor="start">Feature lookup</text>
+<text x="450.0" y="230.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">by session_id + user_id</text>
+<rect x="586" y="188.0" width="73" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="622.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">session_id</text>
+<rect x="585" y="211.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="622.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="660" y="187.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="675.0" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="660" y="211.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="675.0" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="691" y="188.0" width="93" height="22" fill="#4299E0" fill-opacity="0.18" stroke="#4299E0" stroke-width="2"/>
+<text x="737.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">last_viewed</text>
+<rect x="690" y="211.0" width="95" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="737.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[512, 77, …]</text>
+<rect x="786" y="188.0" width="83" height="22" fill="#4299E0" fill-opacity="0.18" stroke="#4299E0" stroke-width="2"/>
+<text x="827.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">sess_cats</text>
+<rect x="785" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="827.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[shoes, …]</text>
+<rect x="871" y="188.0" width="83" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="912.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">bought_90d</text>
+<rect x="870" y="211.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="912.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[903, 41, …]</text>
+<rect x="956" y="188.0" width="93" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="1002.5" y="203.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">profile</text>
+<rect x="955" y="211.0" width="95" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1002.5" y="227.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">{west, 25–34}</text>
+<text x="817.5" y="175.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">what the user tower receives</text>
+<rect x="1090" y="178.5" width="190" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="1143.0" y="207.5" class="t" fill="#1B3139" text-anchor="start">User tower</text>
+<text x="1185.0" y="230.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">→ Vector Search top 200</text>
+<path d="M315 211 H351" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M545 211 H581" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M1050 211 H1086" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="20" y="390" width="1360" height="220" rx="14" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="40.0" y="420" class="t" fill="#FF3621" text-anchor="start"></text>
+<text x="1360.0" y="420" class="t" fill="#1B3139" text-anchor="end">Ranker endpoint</text>
+<rect x="1081" y="461.0" width="73" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1117.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">session_id</text>
+<rect x="1080" y="484.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1117.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="1080" y="508.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1117.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="1080" y="532.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1117.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">s_8f21</text>
+<rect x="1080" y="556.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1117.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="1156" y="461.0" width="63" height="22" fill="#618794" fill-opacity="0.18" stroke="#618794" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1187.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">user_id</text>
+<rect x="1155" y="484.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1187.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">u_1042</text>
+<rect x="1155" y="508.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1187.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">u_1042</text>
+<rect x="1155" y="532.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1187.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">u_1042</text>
+<rect x="1155" y="556.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1187.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="1221" y="461.0" width="73" height="22" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1257.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">product_id</text>
+<rect x="1220" y="484.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1257.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">512</text>
+<rect x="1220" y="508.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1257.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">77</text>
+<rect x="1220" y="532.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1257.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">903</text>
+<rect x="1220" y="556.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1257.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="1295" y="460.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1322.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">score</text>
+<rect x="1295" y="484.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1322.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.83</text>
+<rect x="1295" y="508.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1322.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.79</text>
+<rect x="1295" y="532.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1322.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.77</text>
+<rect x="1295" y="556.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="1322.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<text x="1215.0" y="448.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">200 candidate rows</text>
+<rect x="482" y="434" width="566" height="164" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1038.0" y="456" class="t" style="font-size: 14px" fill="#1B3139" text-anchor="end">Automatic join</text>
+<rect x="850" y="487.5" width="190" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<image x="871.0" y="498.5" width="24.0" height="24.0" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0yMi4xNSA5Mi43Njk5QzIyLjE1IDEwMS44NiA0Ni4yNiAxMDkuMjMgNzUuOTkgMTA5LjIzQzEwNS43MiAxMDkuMjMgMTI5LjgzIDEwMS44NiAxMjkuODMgOTIuNzY5OVY3My41NDk5QzEyOS44MyA4Mi42Mzk5IDEwNS43MiA5MC4wMDk5IDc1Ljk5IDkwLjAwOTlDNDYuMjYgOTAuMDA5OSAyMi4xNSA4Mi42Mzk5IDIyLjE1IDczLjU0OTlWNTcuMTA5OSIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik00MS4wNCAzNS41MzAyQzQ0LjM3NTggMzUuNTMwMiA0Ny4wOCAzMi44MjYgNDcuMDggMjkuNDkwMkM0Ny4wOCAyNi4xNTQ0IDQ0LjM3NTggMjMuNDUwMiA0MS4wNCAyMy40NTAyQzM3LjcwNDIgMjMuNDUwMiAzNSAyNi4xNTQ0IDM1IDI5LjQ5MDJDMzUgMzIuODI2IDM3LjcwNDIgMzUuNTMwMiA0MS4wNCAzNS41MzAyWiIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik02NS40MiA1OC40MzAxQzY4Ljc1NTggNTguNDMwMSA3MS40NiA1NS43MjU5IDcxLjQ2IDUyLjM5MDFDNzEuNDYgNDkuMDU0MyA2OC43NTU4IDQ2LjM1MDEgNjUuNDIgNDYuMzUwMUM2Mi4wODQyIDQ2LjM1MDEgNTkuMzggNDkuMDU0MyA1OS4zOCA1Mi4zOTAxQzU5LjM4IDU1LjcyNTkgNjIuMDg0MiA1OC40MzAxIDY1LjQyIDU4LjQzMDFaIiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTg1LjU1IDMwLjE2MDFDODguODg1OCAzMC4xNjAxIDkxLjU5IDI3LjQ1NTkgOTEuNTkgMjQuMTIwMUM5MS41OSAyMC43ODQzIDg4Ljg4NTggMTguMDgwMSA4NS41NSAxOC4wODAxQzgyLjIxNDIgMTguMDgwMSA3OS41MSAyMC43ODQzIDc5LjUxIDI0LjEyMDFDNzkuNTEgMjcuNDU1OSA4Mi4yMTQyIDMwLjE2MDEgODUuNTUgMzAuMTYwMVoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTEzLjU0IDQ3LjYwOThDMTE2Ljg3NiA0Ny42MDk4IDExOS41OCA0NC45MDU2IDExOS41OCA0MS41Njk4QzExOS41OCAzOC4yMzQgMTE2Ljg3NiAzNS41Mjk4IDExMy41NCAzNS41Mjk4QzExMC4yMDQgMzUuNTI5OCAxMDcuNSAzOC4yMzQgMTA3LjUgNDEuNTY5OEMxMDcuNSA0NC45MDU2IDExMC4yMDQgNDcuNjA5OCAxMTMuNTQgNDcuNjA5OFoiIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNNDkuNzkgMzcuOTM5OUw2MC45OCA0OC4yODk5IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTczLjEyIDQxLjU2OThMODIuMDUgMjkuMDI5OCIgc3Ryb2tlPSIjRkY1RjQ2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1taXRlcmxpbWl0PSIzIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik05Ni4zNiAzMC41Mjk4TDEwOC4zOCAzNy42NDk4IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPHBhdGggZD0iTTEyNS44MyA0OC45NTk3QzEyOC40MSA1MC44ODk3IDEyOS44NCA1Mi45ODk3IDEyOS44NCA1NS4xOTk3QzEyOS44NCA2NC4yODk3IDEwNS43MyA3MS42NTk3IDc2IDcxLjY1OTdDNDYuMjcgNzEuNjU5NyAyMi4xNiA2NC4yODk3IDIyLjE2IDU1LjE5OTdDMjIuMTYgNTAuMTg5NyAyOS40OSA0NS42OTk3IDQxLjA1IDQyLjY3OTciIHN0cm9rZT0iI0ZGNUY0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPgo8cGF0aCBkPSJNMTI5LjgzIDExMS45OUMxMjkuODMgMTIxLjA4IDEwNS43MiAxMjguNDUgNzUuOTkgMTI4LjQ1QzQ2LjI1IDEyOC40NSAyMi4xNSAxMjEuMDggMjIuMTUgMTExLjk5VjkyLjc3IiBzdHJva2U9IiNGRjVGNDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjMiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KPC9zdmc+Cg=="/>
+<text x="903.0" y="516.5" class="t" fill="#1B3139" text-anchor="start">Feature lookup</text>
+<text x="945.0" y="539.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">by product_id + session_id</text>
+<rect x="491" y="461.0" width="73" height="22" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="527.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">product_id</text>
+<rect x="490" y="484.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="527.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">512</text>
+<rect x="490" y="508.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="527.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">77</text>
+<rect x="490" y="532.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="527.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">903</text>
+<rect x="490" y="556.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="527.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="565" y="460.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="580.0" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="565" y="484.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="580.0" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="565" y="508.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="580.0" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="565" y="532.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="580.0" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="565" y="556.0" width="30" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="580.0" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="596" y="461.0" width="63" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="627.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">pop_7d</text>
+<rect x="595" y="484.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="627.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">1,204</text>
+<rect x="595" y="508.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="627.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">388</text>
+<rect x="595" y="532.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="627.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">2,950</text>
+<rect x="595" y="556.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="627.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="661" y="461.0" width="63" height="22" fill="#FFAB00" fill-opacity="0.18" stroke="#FFAB00" stroke-width="2"/>
+<text x="692.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">conv_7d</text>
+<rect x="660" y="484.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="692.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.031</text>
+<rect x="660" y="508.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="692.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.054</text>
+<rect x="660" y="532.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="692.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.012</text>
+<rect x="660" y="556.0" width="65" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="692.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="726" y="461.0" width="83" height="22" fill="#4299E0" fill-opacity="0.18" stroke="#4299E0" stroke-width="2"/>
+<text x="767.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">sess_cats</text>
+<rect x="725" y="484.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="767.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[shoes, …]</text>
+<rect x="725" y="508.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="767.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[shoes, …]</text>
+<rect x="725" y="532.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="767.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">[shoes, …]</text>
+<rect x="725" y="556.0" width="85" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="767.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<text x="650.0" y="448.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">what the ranker receives</text>
+<rect x="300" y="487.5" width="150" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<text x="348.3" y="516.5" class="t" fill="#1B3139" text-anchor="start">Ranker</text>
+<text x="375.0" y="539.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">crosses, then score</text>
+<rect x="130" y="460.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="167.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">product_id</text>
+<rect x="130" y="484.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="167.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">77</text>
+<rect x="130" y="508.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="167.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">512</text>
+<rect x="130" y="532.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="167.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">340</text>
+<rect x="130" y="556.0" width="75" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="167.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<rect x="205" y="460.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="232.5" y="476.0" font-size="12" font-weight="600" fill="#1B3139" text-anchor="middle">score</text>
+<rect x="205" y="484.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="232.5" y="500.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.91</text>
+<rect x="205" y="508.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="232.5" y="524.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.88</text>
+<rect x="205" y="532.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="232.5" y="548.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">0.84</text>
+<rect x="205" y="556.0" width="55" height="24" rx="0" fill="#FFFFFF" stroke="#C9D3D8" stroke-width="1"/>
+<text x="232.5" y="572.0" font-size="12" font-weight="400" fill="#1B3139" text-anchor="middle">…</text>
+<text x="195.0" y="448.0" font-size="12" font-weight="500" fill="#1B3139" text-anchor="middle">top 10 to the app</text>
+<path d="M1080 520 H1044" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M850 520 H814" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M490 520 H454" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M300 520 H264" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M1185.0 243.5 V432.0" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="577.5" y="295.5" width="240" height="65" rx="8" fill="#FFFFFF" stroke="#8A9BA3" stroke-width="1"/>
+<image x="597.1" y="306.5" width="24.0" height="24.0" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00NDggMzA1Ljk1NEg0NDcuOTk0QzQxOS40OCAzMTUuNTQzIDM4Ni44NDIgMzIxLjAyMiAzNTIgMzIxLjAyMkMzMTcuMTU4IDMyMS4wMjIgMjg0LjQ4NCAzMTUuNTQzIDI1Ni4wMDYgMzA1Ljk1NEg2NFYyMDMuODg3SDQ0OFYzMDUuOTU0Wk0xNjAgMjkwLjI1MUMxMjUuMTU2IDI5MC4yNTEgOTIuNTE1NSAyOTUuOTYxIDY0IDMwNS45NTNIMjU2QzIyNy41MiAyOTUuOTYxIDE5NC44NDQgMjkwLjI1MSAxNjAgMjkwLjI1MVoiIGZpbGw9IiNGQUJGQkEiLz4KPHBhdGggZD0iTTE2MC40NTEgMzI3Ljc4N0MxOTUuMTMyIDMyNy43ODcgMjI3LjY1NSAzMzIuOTg2IDI1Ni4wMDEgMzQyLjA4NUgyNTZDMjg0LjM0NiAzNTEuMTg0IDMxNi44NjggMzU2LjM4MyAzNTEuNTQ5IDM1Ni4zODNDMzg1LjE0NiAzNTYuMzgzIDQxNi42ODQgMzUxLjUwNCA0NDQuNDI2IDM0Mi45MjdMNDQ3LjA5OSAzNDIuMDg1SDQ0OFY0NDcuOTk5SDY0VjM0Mi4wODVINjQuOTAyM0M5My4yODM5IDMzMi45ODYgMTI1Ljc3MSAzMjcuNzg3IDE2MC40NTEgMzI3Ljc4N1oiIGZpbGw9IiNGRjVGNDYiLz4KPHJlY3QgeD0iNjQiIHk9IjY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjEwNS45MTQiIGZpbGw9IiNGQUJGQkEiLz4KPC9zdmc+Cg=="/>
+<text x="629.1" y="324.5" class="t" fill="#1B3139" text-anchor="start">Lakebase online store</text>
+<text x="697.5" y="347.5" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">session · history · item stats</text>
+<path d="M577.5 328.0 H450.0 V247.5" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+<path d="M817.5 328.0 H890 V483.5" class="flow" fill="none" stroke="#618794" stroke-width="2.5" marker-end="url(#data)"/>
+</svg>
