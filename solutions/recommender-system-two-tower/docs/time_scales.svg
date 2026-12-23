@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<style>
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(data:font/woff2;base64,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) format("woff2"); }
+.t { font-family: "DM Sans", -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; }
+.flow { stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+</style>
+
+</defs>
+<rect width="1200" height="230" fill="#FFFFFF"/>
+<rect x="39.5" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="203.56637437418192" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="420.8984599421524" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="711.5" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="868.3" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="980.3" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="1092.3" y="34" width="1" height="158" rx="0" fill="#C9D3D8" stroke="#C9D3D8" stroke-width="0"/>
+<rect x="1159" y="34" width="2" height="158" rx="0" fill="#1B3139" stroke="#1B3139" stroke-width="0"/>
+<text x="1160" y="26" font-size="12" font-weight="600" fill="#1B3139" text-anchor="end">now: request arrives</text>
+<rect x="40.0" y="40.0" width="672.0" height="40.0" rx="8" fill="#FFAB00" fill-opacity="0.35" stroke="#FFAB00" stroke-width="2"/>
+<rect x="712.0" y="40" width="448.0" height="40" rx="8" fill="none" stroke="#FFAB00" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.7"/>
+<text x="936.0" y="64.0" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">refreshed daily</text>
+<text x="376.0" y="65.0" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="middle">Long-term · daily batch: user history and item attributes</text>
+<rect x="868.8" y="90.0" width="291.2" height="40.0" rx="8" fill="#4299E0" fill-opacity="0.35" stroke="#4299E0" stroke-width="2"/>
+<text x="1014.4" y="115.0" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="middle">This session: what they want now</text>
+<rect x="1148.0" y="140.0" width="12.0" height="40.0" rx="3" fill="#618794" fill-opacity="0.6" stroke="#618794" stroke-width="2"/>
+<text x="1136.0" y="165.0" class="t" style="font-size: 15px" fill="#1B3139" text-anchor="end">This moment: where they are</text>
+<rect x="40" y="192" width="1120" height="1.5" rx="0" fill="#8A9BA3" stroke="#8A9BA3" stroke-width="0"/>
+<text x="40.0" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="start">90 days ago</text>
+<text x="204.06637437418192" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">30 days</text>
+<text x="421.3984599421524" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">7 days</text>
+<text x="712.0" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">1 day</text>
+<text x="868.8" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">1 h</text>
+<text x="980.8" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">1 min</text>
+<text x="1092.8" y="212" font-size="12" font-weight="400" fill="#5A6F77" text-anchor="middle">1 s</text>
+</svg>

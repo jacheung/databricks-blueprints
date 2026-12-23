@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two-tower personalization with the Feature Engineering SDK</title>
+<!-- Local slide show. Every slide is a fixed 1600 x 900 stage; the whole stage scales to the window, and each frame
+     sits on it at its native size (never scaled on its own), so text is the same size on every slide.
+     Template: make_explainer.py replaces each frame placeholder (double braces) with that frame's SVG as a data: URI (all fit the 1560 x 760
+     content area) and writes explainer.html, one self-contained file to share. Edit this file, not explainer.html.
+     Keys: ← / → / Space / PageUp / PageDown step through frames and slides, Home / End, F for fullscreen; click the
+     left or right half; #N or #N.M opens slide N (frame M). -->
+<style>
+  :root { --text: #1B3139; --muted: #5A6F77; --line: #C9D3D8; --accent: #FF3621; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #fff; color: var(--text); overflow: hidden;
+               font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; }
+  .slide { position: absolute; inset: 0; display: none; }
+  .slide.on { display: block; }
+  .slide header { position: absolute; left: 20px; top: 24px; right: 20px; }
+  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .caption { font-size: 28px; font-weight: 600; margin-top: 6px; }
+  /* the content area: frames at native size, centered across, top-aligned so shared parts line up */
+  .frame { position: absolute; left: 20px; top: 112px; width: 1560px; height: 760px;
+           display: flex; justify-content: center; align-items: flex-start; }
+  .frame img { display: block; flex: none; }
+  /* slides without a shared part (nothing to keep in place across frames) sit centered in the content area */
+  .slide.middle .frame { align-items: center; }
+  nav { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center;
+        align-items: center; gap: 10px; font-size: 14px; color: var(--muted); user-select: none; }
+  nav button { width: 11px; height: 11px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+               background: #fff; cursor: pointer; }
+  nav button[aria-current="true"] { background: var(--accent); border-color: var(--accent); }
+  nav .count { margin-left: 8px; min-width: 5em; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-frames="{{timeline}} {{model_item}} {{model_user}} {{model}}">
+  <header><div class="kicker">The model</div>
+    <div class="caption">Features live on three time scales; a two-tower model puts them to work</div></header>
+  <div class="frame"><img alt="The three feature time scales on a timeline, then the two-tower model below: item and user feature groups, colored by time scale, each producing an embedding matched by similarity search"></div>
+</section>
+
+<section class="slide middle" data-frames="{{arch_1}} {{arch_2}} {{arch_3}} {{arch_4}} {{arch_5}} {{arch_6}} {{arch_7}}">
+  <header><div class="kicker">On Databricks</div>
+    <div class="caption">Each time scale runs on its own Databricks path</div></header>
+  <div class="frame"><img alt="Architecture built up one part per click: the recommendation caller; offline training from historical Delta tables (catalog, users, event history) through Feature Store and AI Runtime to the Unity Catalog registry; the Model Serving user tower endpoint; batch scoring of the item tower into AI Search; Lakebase, with batch features materialized into it; the real-time features: Kafka for clicks and carts, which also feeds Delta in micro-batches, and Spark Real-Time Mode writing session features to Lakebase; and the automatic feature lookup that takes the caller's keys and cart into the user tower, with the top 10 going back to the caller"></div>
+</section>
+
+<section class="slide" data-frames="{{timeline}} {{sdk_batch}} {{sdk_stream}} {{sdk_request}}">
+  <header><div class="kicker">The features</div>
+    <div class="caption">One SDK defines all three time scales and joins them into one row</div></header>
+  <div class="frame"><img alt="The same timeline; then, one per click, the Feature Engineering SDK source for each time scale (DeltaTableSource, StreamSource, RequestSource) and its columns in the single row the personalization model reads"></div>
+</section>
+
+<section class="slide" data-frames="{{train_vs_serve}}">
+  <header><div class="kicker">How</div>
+    <div class="caption">A handful of fe.* calls take the same features from definition to training to serving</div></header>
+  <div class="frame"><img alt="Offline training lane and online serving lane linked by the fe.* calls: create_feature, create_training_set, log_model, score_batch and materialize_features"></div>
+</section>
+
+<section class="slide middle" data-frames="{{training_row}}">
+  <header><div class="kicker">Deep dive · training</div>
+    <div class="caption">Every training row is joined as of the click, so training matches serving</div></header>
+  <div class="frame"><img alt="A logged click with lookup keys, event_time and request fields goes through fe.create_training_set, which joins session, history, profile and item features as of event_time"></div>
+</section>
+
+<section class="slide middle" data-frames="{{request_anatomy}}">
+  <header><div class="kicker">Deep dive · serving</div>
+    <div class="caption">What one request contains, and what the automatic lookup adds</div></header>
+  <div class="frame"><img alt="The app's request with lookup keys and request-time fields, the batch and session columns the automatic lookup joins on, and the top 10 results"></div>
+</section>
+
+<nav></nav>
+</div>
+
+<script>
+  // Fit the fixed stage to the window as one unit (letterboxed), so every slide shares one scale.
+  const stage = document.getElementById("stage");
+  function fit() {
+    const k = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  // A slide is a list of frames (data-frames). Next shows the slide's next frame, then moves on; Previous walks
+  // back the same way. Frames of one slide share a canvas, so what they have in common doesn't move.
+  const slides = [...document.querySelectorAll(".slide")].map(el => {
+    const frames = el.dataset.frames.trim().split(/\s+/);
+    frames.forEach(src => { new Image().src = src; });  // preload, so stepping doesn't flash
+    return { el, img: el.querySelector("img"), frames };
+  });
+  const nav = document.querySelector("nav");
+  const dots = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `Slide ${i + 1}`);
+    b.addEventListener("click", e => { e.stopPropagation(); go(i, 0); });
+    nav.appendChild(b);
+    return b;
+  });
+  const count = document.createElement("span");
+  count.className = "count";
+  nav.appendChild(count);
+
+  let cur = 0, step = 0;
+  function go(i, f) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    const s = slides[cur];
+    step = Math.max(0, Math.min(s.frames.length - 1, f));
+    s.img.src = s.frames[step];
+    slides.forEach((o, j) => o.el.classList.toggle("on", j === cur));
+    dots.forEach((d, j) => d.setAttribute("aria-current", j === cur));
+    count.textContent = `${cur + 1} / ${slides.length}` + (s.frames.length > 1 ? ` · ${step + 1}/${s.frames.length}` : "");
+    history.replaceState(null, "", `#${cur + 1}.${step + 1}`);
+  }
+  function next() {
+    if (step < slides[cur].frames.length - 1) go(cur, step + 1);
+    else if (cur < slides.length - 1) go(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) go(cur, step - 1);
+    else if (cur > 0) go(cur - 1, slides[cur - 1].frames.length - 1);
+  }
+
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === "Home") go(0, 0);
+    else if (e.key === "End") go(slides.length - 1, 0);
+    else if (e.key === "f" || e.key === "F") {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+  document.addEventListener("click", e => (e.clientX > innerWidth / 2 ? next : prev)());
+
+  const [hs, hf] = location.hash.slice(1).split(".").map(n => parseInt(n, 10));
+  go((hs || 1) - 1, (hf || 1) - 1);
+</script>
+</body>
+</html>

@@ -78,10 +78,10 @@ def build(theme, ranker=True):
     d = Diagram(W, 630 if ranker else 460, theme, flows={"data": "request and rows"})
     if ranker:
         d.header("One request, two automatic joins: once per user, then once per candidate",
-                 "Starter recommender, ranker as its own endpoint. The app sends keys; the endpoints fetch the rest.")
+                 "Two-tower recommender, ranker as its own endpoint. The app sends keys; the endpoints fetch the rest.")
     else:
         d.header("One request, one automatic join: the app sends keys, the endpoint fetches the rest",
-                 "Starter recommender, retrieval only (no ranker)")
+                 "Two-tower recommender, retrieval only (no ranker)")
 
     # Key, top right: what a highlighted column means
     source_key(d, W)

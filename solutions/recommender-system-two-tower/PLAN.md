@@ -77,13 +77,18 @@ What ESCI and the RTS simulator don't give us, and why each matters:
 ## Layout
 
 `.py` notebooks, `lib/` with unit tests, `databricks.yml` + `resources/` jobs, `docs/make_*.py` diagrams (the
-`scaling-forecasting` convention). Static SVGs in the README; no slides.
+`scaling-forecasting` convention). Static SVGs in the README, led by `docs/architecture.svg` (the Databricks
+components, in the style of the real-time search architecture diagram). `docs/explainer.html` is a click-through deck that
+explains how two-tower works in theory (time scales; the architecture, built up one part per click; features;
+training vs serving; one training row; one request),
+built from the same scripts by `docs/make_explainer.py`: it inlines every frame into `docs/explainer.template.html`
+and writes `docs/explainer.html` as one self-contained file you can share on its own.
 
 ```
 00_generate_data        catalog, users, orders, sessions/events, temporal split
 01_feature_views        online store; item + user features (DeltaTableSource + SlidingWindow); materialize
 02_training_set         fe.create_training_set + point-in-time check
-03_train_towers         Ray Train DDP + Tune on the training-set Delta table
+03_train_towers         train both towers on AI Runtime (GPU) from the training-set Delta table
 04_log_and_index        fe.log_model ×2; fe.score_batch item tower → vector table → AI Search index
 05_serve                user-tower endpoint: lookup → tower → AI Search top 10; latency
 06_evaluate             baselines + the ablation above
@@ -96,12 +101,18 @@ What ESCI and the RTS simulator don't give us, and why each matters:
 `02`–`06` take a `stage` parameter that picks the feature list, so stage 3 retrains through the same code and the
 stage 2 → 3 lift is a like-for-like comparison.
 
-Starting code: the old `03_two_tower.ipynb` (Ray Train DDP, Ray Tune + Optuna, MLflow, Vector Search pyfunc) at
-`main:solutions/recommender-system-end-to-end/03_two_tower.ipynb`.
+Starting code: the old `03_two_tower.ipynb` (towers, in-batch softmax loss, MLflow, Vector Search pyfunc) at
+`main:solutions/recommender-system-end-to-end/03_two_tower.ipynb`. Port the model and loss; its Ray Train / Tune
+harness is replaced by AI Runtime.
 
 ## Decisions so far
 
 - Retrieval: **AI Search** for now (see the benchmark milestone).
+- Training: **AI Runtime** (serverless GPU).
+- **The cart is part of the request.** The caller sends `user_id`, `session_id` and the items in the cart (a
+  `RequestSource` feature). The user tower reads the cart, so recommendations follow what's in it; training rows
+  rebuild the cart from the `add_to_cart` events before each label event (point in time); AI Search excludes items
+  already in the cart.
 - Requests always carry a `user_id`; anonymous users get a reserved guest id. Lookup keys are stripped before the
   model, so the id is also sent as a `RequestSource` field for the ID embedding. The guest embedding is **trained**
   on anonymous sessions, not left at its random init.
@@ -135,6 +146,8 @@ Starting code: the old `03_two_tower.ipynb` (Ray Train DDP, Ray Tune + Optuna, M
 ## Diagram updates (once the build is real)
 
 - A `--stage 2|3` flag (stage 2 drops the session column), next to the existing `--with-ranker`.
-- Ray Train in the training box of `train_vs_serve`; "AI Search" for the similarity search.
+- AI Runtime in the training box of `train_vs_serve`, the cart in `request_anatomy` and the user tower; "AI Search"
+  for the similarity search.
 - Drop or change any feature we can't build (e.g. "last 20 viewed", image embeddings).
-- Remove the `make_slides.py` references in the docstrings and the parameters only it used.
+- Rebuild `docs/explainer.html` (`make_explainer.py`) after any change to the standalone diagrams, and consider a
+  data-flow slide.

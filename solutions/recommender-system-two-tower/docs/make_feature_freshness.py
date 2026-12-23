@@ -51,7 +51,7 @@ def tinted(d, x, y, w, h, kind, rx=8, opacity=0.14):
 
 def draw_timeline(d, W, M, TT):
     """The three time-domain bars on a shared axis, lanes starting at TT. Returns (bar arrow starts, axis y).
-    Shared with make_slides.py, which draws it at the same spot on every frame of slides 1 and 2."""
+    Shared with make_explainer.py, which draws it at the same spot on every frame of slides 1 and 2."""
     X_FAR, X_NOW = M, W - M
 
     def x(t):

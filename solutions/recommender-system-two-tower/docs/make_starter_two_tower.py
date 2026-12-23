@@ -111,8 +111,8 @@ RH = 165  # ranker panel height
 
 def layout(ranker, header, cols=1):
     """Vertical layout: (ranker panel top, similarity search top, tower panel top, tower panel bottom).
-    header=False drops the title and key band (80 px) so the diagram can sit under make_slides.py's timeline.
-    cols=2 puts each tower's buckets two to a row (make_slides.py: native size, so it fits under the timeline)."""
+    header=False drops the title and key band (80 px) so the diagram can sit under make_explainer.py's timeline.
+    cols=2 puts each tower's buckets two to a row (make_explainer.py: native size, so it fits under the timeline)."""
     RT = 90 if header else 10
     STOP = RT + RH + 40 if ranker else RT + 10
     PT = STOP + node_height(1) + 30
@@ -137,14 +137,14 @@ PARTS = ("item", "user", "search")
 
 def draw(d, ranker=False, header=True, flow="vec", width=None, cols=1, parts=PARTS):
     """Draw the diagram into d at its own (0, 0). flow: the arrow flow key, so a host canvas can supply its own.
-    width / cols: a wider canvas with buckets two to a row (make_slides.py); defaults give the standalone layout.
-    parts: which of the item tower, user tower and similarity search to draw (make_slides.py builds them one per
+    width / cols: a wider canvas with buckets two to a row (make_explainer.py); defaults give the standalone layout.
+    parts: which of the item tower, user tower and similarity search to draw (make_explainer.py builds them one per
     click); the towers' arrows up to the search appear with the search."""
     W = width or globals()["W"]
     RT, STOP, PT, PB = layout(ranker, header, cols)
     if header:
-        d.header("Starter recommender: two-tower retrieval, then a ranker" if ranker
-                 else "Starter recommender: two-tower retrieval",
+        d.header("Two-tower retrieval, then a ranker" if ranker
+                 else "Two-tower retrieval",
                  "Hypothetical feature set for personalized recommendations; each box is a feature group, "
                  "colored by its source")
         draw_key(d)
