@@ -48,8 +48,8 @@ def build(theme):
     d.panel(P2[0], TOP, P2[1], bottom - TOP, "2 · CATALOG + USERS")
     prod = table_node(d, P2, A, "Products", "+ category · synthetic price", "+ launch_date")
     qry = table_node(d, P2, B, "Queries", "query · category (ai_classify)", "10K of ~97K US queries")
-    lab = table_node(d, P2, C, "Judgements", "query_id · product_id · label", "~187K rows")
-    usr = table_node(d, P2, D, "Users", "region · age band · tenure · tier", "sets each user's home intent")
+    lab = table_node(d, P2, C, "Judgements", "query_id · product_id · label", "~187K rows · C → complements")
+    usr = table_node(d, P2, D, "Users", "region · age band · tier · signup", "shift each user's home categories")
 
     d.panel(P3[0], TOP, P3[1], bottom - TOP, "3 · SIMULATED EVENTS")
     evt = table_node(d, P3, B, "Session events", "search · click · add_to_cart", "+ browse · purchase · 180 days")

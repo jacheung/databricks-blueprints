@@ -1,0 +1,16 @@
+bundle:
+  name: recommender_system_two_tower
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the generated dataset
+  schema:
+    description: Dedicated schema where the generator replaces its seven tables
+
+targets:
+  dev:
+    mode: development
+    default: true

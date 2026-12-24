@@ -15,7 +15,7 @@ and guests. That only works if you have the data, so the README leads with it:
 |---|---|---|---|---|
 | Interactions | one row per event | `user_id`, `product_id`, `event_type`, `event_time` | yes (orders, carts) | the labels, for both |
 | Item attributes | one row per product | `category`, `brand`, `price`, `title`, `launch_date` | no | the item tower generalizes: new items get good vectors on day one |
-| User attributes | one row per user | `region`, `age_band`, `tenure`, `loyalty_tier` | no | the user tower generalizes: sparse and new users |
+| User attributes | one row per user | `region`, `age_band`, `loyalty_tier`, `signup_date` (tenure as of each event) | no | the user tower generalizes: sparse and new users |
 | Timestamps on all of it | | `event_time`, features as of each event | no (random split) | point-in-time training, so training matches serving |
 | Clickstream (stage 3) | one row per event | `session_id`, `event_type`, `product_id`, `event_time` | no | what the user wants right now; guests without history |
 
@@ -54,7 +54,7 @@ features](docs/data_flow.svg)
 | `products` | RTS `catalog_prep` | ESCI products judged for the query subset (~170K for 10K queries) + `category` (query vote, `ai_classify` snapshot) + synthetic `price` | port, **add `launch_date`** |
 | `queries` | RTS `catalog_prep` | `query_id`, query, `category` | port as is |
 | `esci_labels` | RTS `catalog_prep` | one row per (query, product) judgement, label, NDCG gain | port as is |
-| `users` | **new** | `user_id`, region, age band, tenure, loyalty tier | **new**: the attributes decide each user's home intent |
+| `users` | **new** | `user_id`, region, age band, loyalty tier, `signup_date` | **new**: the attributes shift each user's home categories; 30% sign up during the history |
 | `session_events` | RTS `clickstream_sim` | search, click, add_to_cart; 45 days; 20K users, 40% guest sessions | port, **add browse sessions, `purchase` events, ~180 days** |
 | `orders` | **new** | `order_id`, `user_id`, basket, `order_time` | **new**: grouped from `purchase` events |
 | `sim_sessions` | RTS `clickstream_sim` | the planted intent per session | port as is; evaluation only, never a feature |
@@ -62,8 +62,16 @@ features](docs/data_flow.svg)
 What ESCI and the RTS simulator don't give us, and why each matters:
 
 - **User attributes.** RTS users already have a long-term "home intent" (category, brand, price tier), but nothing
-  observable that predicts it. Here the `users` attributes decide the intent, so the user tower has signal to learn
-  and the "+ user features" row of the ablation can move.
+  observable that predicts it. Here region and age set a prior over categories, and each user draws one to three
+  home categories from it, with their own brand and price level. Attributes narrow a user down; only their history
+  pins them down. So user features should help sparse and new users, while ID embeddings win for heavy users.
+- **Activity and signups.** Sessions per user are long-tailed (lognormal), and 30% of users sign up partway through,
+  so the sparse-user and new-user slices are real. Browse sessions favour popular items, so popularity is a real
+  baseline.
+- **Complements.** A carted item, never one that was only viewed, can pull in a complement: a cross-category ESCI pair
+  where one query judged one product Exact and the other Complement (dash cam → mount). Same-category pairs are mostly
+  substitutes and are dropped. So "in cart" means more than "viewed", and the cart carries a signal that profile and
+  history don't. It is thin: ~6K products have complements, ~5% of cart adds.
 - **Purchases and orders.** RTS events stop at `add_to_cart`. Purchases give the strongest label, purchase-history
   features and baskets for cart recommendations.
 - **`launch_date`.** Items that enter partway through the history give the test set cold-start items.
@@ -74,10 +82,51 @@ What ESCI and the RTS simulator don't give us, and why each matters:
 
 **Goal beyond this blueprint:** one app on the same data that does **search and cart recommendations**.
 
+### Reproducibility requirements for `00_generate_data.py`
+
+With the same code, dependencies, inputs and configuration, two clean builds must produce the same rows and
+train/test assignments, even on different days or with different Spark partitioning. Compare logical rows in
+stable key order. Delta file names and physical row order can vary.
+
+Carry over the safeguards from [real-time search](https://github.com/jacheung/databricks-real-time-search/tree/main/data)
+and extend them to users, launches, purchases and orders.
+
+- **Pin ESCI.** Port the full commit ID (`1ebba06…`), file sizes and SHA-256 checksums from `rts_data.sources`.
+  Verify both downloads and cached files before use. Stop on a mismatch.
+- **Freeze category labels.** Commit the query and product classification snapshots in `snapshots/`. Validate keys
+  and categories against the configuration. The default build must make zero LLM calls. If coverage changes,
+  explicitly classify missing rows, export in stable key order and review the snapshot diff before using it.
+  Re-exporting unchanged labels must produce identical bytes.
+- **Make sampling deterministic.** Version the query subset rules, seed, simulation parameters and dependency
+  versions. Sort inputs by stable keys before sampling, break ties explicitly and derive per-entity randomness
+  from the seed and stable IDs. Preserve event IDs and millisecond timestamps. Order basket items deterministically.
+- **Fix the timeline.** Configure the UTC history window and split cutoff explicitly. Use the same split for every
+  baseline and stage. For live demos, shift a separate copy of all related timestamps by one offset so the
+  original history and evaluation cohorts stay intact.
+- **Record each build.** Save the code revision, source and snapshot versions, resolved parameters, row counts
+  and per-table checksums alongside the run so a changed dataset can be traced back to its inputs.
+
+Write tests first. Port the RTS source, snapshot and simulator tests. On a small fixture, rebuild with shuffled
+inputs and compare every table and split. Test that bad checksums and stale labels fail, no event predates its
+product launch, orders match purchases, and profile attributes predict preferences. Before scaling up, repeat
+the build on Databricks with different partition counts and compare the recorded checksums.
+
 ## Layout
 
-`.py` notebooks, `lib/` with unit tests, `databricks.yml` + `resources/` jobs, `docs/make_*.py` diagrams (the
-`scaling-forecasting` convention). Static SVGs in the README, led by `docs/architecture.svg` (the Databricks
+Follow the [scaling-forecasting](../scaling-forecasting/) convention. Keep one `databricks.yml` and numbered
+Databricks `.py` notebooks at the solution root so readers can walk through the workflow in order. Keep data
+generation and ML in the same bundle. Revisit separate bundles if search and recommendations share a deployment.
+
+| Location | Responsibility |
+|---|---|
+| Root notebooks | Explain each step, show feature definitions, SDK calls and model configuration, inspect sample rows and results |
+| `lib/data/` | Source verification, catalog preparation, user generation, simulation and order construction |
+| `lib/` | Reusable feature transformations, PyTorch towers, training loops, inference and evaluation |
+| `tests/` | Unit tests and small deterministic fixtures |
+| `snapshots/` | Versioned category labels used by the generator |
+| `resources/` | Lakeflow Job definitions and task dependencies |
+
+Static SVGs in the README, led by `docs/architecture.svg` (the Databricks
 components, in the style of the real-time search architecture diagram). `docs/explainer.html` is a click-through deck that
 explains how two-tower works in theory (time scales; the architecture, built up one part per click; features;
 training vs serving; one training row; one request),
@@ -94,9 +143,17 @@ and writes `docs/explainer.html` as one self-contained file you can share on its
 06_evaluate             baselines + the ablation above
 ── stage 3 ──
 07_kafka_stream         MSK topic, fe.create_stream, replay history with original event_time
-08_session_features     StreamSource + RollingWindow features; reruns 02–06 with stage=3
+08_session_features     StreamSource + RollingWindow features
 09_live_demo            freshness probes; recommendations shift after a few clicks
 ```
+
+Define three jobs in `resources/`. Use Lakeflow task dependencies to run the same notebooks readers use interactively.
+
+| Job file | Notebook order | When to run |
+|---|---|---|
+| `generate_data.job.yml` | `00` | Once per dataset revision |
+| `train_and_serve.job.yml` | `01` → `02–06` with `stage=2` | Train on existing data without Kafka |
+| `realtime_demo.job.yml` | `07` → `08` → `02–06` with `stage=3` → `09` | After batch features exist, add session features and demonstrate freshness |
 
 `02`–`06` take a `stage` parameter that picks the feature list, so stage 3 retrains through the same code and the
 stage 2 → 3 lift is a like-for-like comparison.
@@ -118,12 +175,17 @@ harness is replaced by AI Runtime.
   on anonymous sessions, not left at its random init.
 - Kafka on Amazon MSK (the workspace infra deletes it every 14 days, so cost is bounded).
 - Ranker over the top 200: not in scope (parking lot).
+- **Complements stay thin for now** (real ESCI pairs only; ~5% of cart adds have a complement, ~3% of orders span
+  categories). Revisit if the "+ cart" lift in `06_evaluate` is too small or noisy to read: simulate extra sessions
+  that start from an item with complements, so the test set has enough cart → complement events to show the lift.
 
 ## Milestones
 
 1. **Docs.** Diagrams migrated from the sandbox into `docs/`, plus `data_flow` (done). README skeleton that leads with the data table.
-2. **Data.** Port and extend the RTS generator into `lib/`, with tests for the planted signals (profile → preference,
-   launch dates, temporal split).
+2. **Data.** [Generator](00_generate_data.py) implemented. Local full builds matched the
+   [reference checksums](snapshots/reference_build.json) for all seven tables with reversed catalog input order.
+   Next, run the [data job](resources/generate_data.job.yml) on Databricks and verify the published Delta tables
+   against the [reproducibility requirements](#reproducibility-requirements-for-00_generate_datapy) before training.
 3. **Tracer bullet.** Tiny data, one feature per tower, every step end to end: features → training set → towers →
    `log_model` → `score_batch` → index → endpoint returns a top 10 (logged-in and guest).
 4. **Stage 2.** Full batch features, scale the data, baselines and the ablation.

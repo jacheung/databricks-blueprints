@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    generate_data:
+      name: two-tower-generate-data
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      environments:
+        - environment_key: serverless
+          spec:
+            client: "4"
+            dependencies:
+              - pyarrow==18.1.0
+      tasks:
+        - task_key: generate_data
+          environment_key: serverless
+          notebook_task:
+            notebook_path: ../00_generate_data.py

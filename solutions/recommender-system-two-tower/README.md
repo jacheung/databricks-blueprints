@@ -1,7 +1,7 @@
 # Recommender system: two-tower personalization
 
-> **Status: planned.** This page sets out the story and the target architecture; the demo isn't built yet. See
-> [PLAN.md](PLAN.md) for the build plan.
+> **Status** — [Data generation](#generate-the-dataset) is implemented. Training, serving and live session
+> features are planned. See [PLAN.md](PLAN.md) for the build sequence.
 
 The second step after [recommender-system-starter](../recommender-system-starter/). The starter recommends from
 transactions alone: ALS learns who bought what, market basket analysis learns what's bought together. Neither can say
@@ -84,7 +84,37 @@ models and item vectors are red.
 
 ## Demo: personalized recommendations on Amazon ESCI
 
-*Not built yet.* What the demo will cover:
+### Generate the dataset
+
+Run the bundle from this directory with a Databricks CLI profile, an existing catalog and a **dedicated schema**.
+The job needs serverless compute, permission to create the schema, volume and tables, and access to
+`media.githubusercontent.com` for the first download (~1.16 GB).
+
+```bash
+export BUNDLE_VAR_catalog='<catalog>'
+export BUNDLE_VAR_schema='<dedicated_schema>'
+export PROFILE='<profile>'
+databricks bundle validate --profile "$PROFILE" -t dev
+databricks bundle deploy --profile "$PROFILE" -t dev
+databricks bundle run --profile "$PROFILE" -t dev generate_data
+```
+
+[00_generate_data.py](00_generate_data.py) caches ESCI in the `two_tower_inputs` volume and **replaces**
+`queries`, `esci_labels`, `products`, `users`, `session_events`, `orders` and `sim_sessions` on each run.
+Keep this schema separate from real-time search, which uses some of the same names.
+
+The generator verifies cached files, uses [frozen category labels](snapshots/) from
+[real-time search](https://github.com/jacheung/databricks-real-time-search/tree/main/data), and makes no LLM
+calls. Compare the `tables` section of the notebook output with the [reference build](snapshots/reference_build.json).
+The SHA-256 values cover sorted rows before publication. The notebook also checks the Delta row counts.
+
+The 180-day history starts on January 1, 2025 UTC. Use `sim_sessions.split` to hold out sessions starting
+June 16 or later. The split in `queries` and `esci_labels` belongs to ESCI. Keep the simulated intent fields
+out of model inputs. Guest events have a null `user_id` and can be grouped by `session_id`.
+For cart recommendations, reconstruct the cart before the target item was added. By checkout, every purchased
+item is already in the cart and would be excluded from retrieval.
+
+Run the offline tests on small fixtures with `uv run --no-project --python 3.12 --with pytest --with pyarrow==18.1.0 python -m pytest -q`.
 
 ### The data
 
@@ -94,9 +124,9 @@ and Users then join into item features, training labels, session features and us
 
 - The [Amazon ESCI](https://github.com/amazon-science/esci-data) catalog: real product titles and brands, with
   categories and synthetic prices added.
-- Simulated users, sessions, carts and purchases on top of it, with known signal planted so we can measure what each
-  dataset adds: user attributes shape preferences, some items launch partway through the history, and sessions carry
-  an intent.
+- 20,000 simulated users and 200,000 sessions with carts and purchases, with known signal planted so we can measure what each
+  dataset adds: user attributes shift preferences (history still pins them down), activity is long-tailed, some users
+  sign up and some items launch partway through the history, and sessions carry an intent.
 - A temporal train/test split, and an ablation that adds one data source at a time.
 
 ### One SDK for training and serving

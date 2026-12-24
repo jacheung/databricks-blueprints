@@ -1,0 +1,61 @@
+{
+  "code_sha256": {
+    "lib/data/build.py": "55c3fe869a4c382b62558bd6a69d017d59d38e0a4ee005d73a0dad88a534bd9c",
+    "lib/data/catalog.py": "93b4b85b36e6c53c1d817ea487291d7f02f860319da88166dc397bab15fe4f70",
+    "lib/data/simulator.py": "bf02906fe5d4d1e66e5a8c3cb43a429bddf125979e84ffe1f640faaeecb9c09d",
+    "lib/data/sources.py": "4de87d04e5cb10b87343541ae3839dc1d02c6f5929f14d1e8b4ce744ae9ea6bc"
+  },
+  "python": "3.12.13",
+  "pyarrow": "18.1.0",
+  "esci_commit": "1ebba061d0cd0d7c5c4edbc9e509ab097b54f593",
+  "inputs": {
+    "shopping_queries_dataset_examples.parquet": [
+      "4a735b693b4a424a6fc67f5be6e4c811495c488bbf66d02a602d308b2744263a",
+      51286808
+    ],
+    "shopping_queries_dataset_products.parquet": [
+      "25124442d064d64b26f74082d6fa09438d679efc0c183cf28d19064a2b65a265",
+      1108857465
+    ]
+  },
+  "snapshots": {
+    "product_title_categories.csv.gz": "450ede324031216f74c4f85400b9a286bea7000b0d05ecd6a0bb68af236b8654",
+    "query_categories.csv.gz": "506c74c7960aa45862a649981a864190dc9380f7a71246005600b1c24021a089"
+  },
+  "seed": 42,
+  "start": "2025-01-01",
+  "days": 180,
+  "cutoff": "2025-06-16",
+  "users": 20000,
+  "sessions": 200000,
+  "tables": {
+    "products": {
+      "rows": 170468,
+      "sha256": "64e84391f3afa6116a7d185e1efe076bd2d01965ef29e3eb109023353f87a2b4"
+    },
+    "queries": {
+      "rows": 10000,
+      "sha256": "ad83fc517cd064521d4d5da5f5b777bb2758ac056fa9e33bee88e1f267925c44"
+    },
+    "esci_labels": {
+      "rows": 187220,
+      "sha256": "ac0e7089598e04e396e9ecd97defb5dc3667463e560a3dcada3a4d1c149a5b43"
+    },
+    "users": {
+      "rows": 20000,
+      "sha256": "dd77468be003ba4b0753a7b52a4f21309e430292aa67c3820fcc8ae2162041b5"
+    },
+    "session_events": {
+      "rows": 971694,
+      "sha256": "6f8be94d93afd07f98425d904d7db5e32890e82297ea3d9fd00c684f54fcc392"
+    },
+    "orders": {
+      "rows": 83398,
+      "sha256": "c7036a2b45e0928aa537b0ed3919b2eeaf05618951053c520c9a4c0343066580"
+    },
+    "sim_sessions": {
+      "rows": 200000,
+      "sha256": "202426bb03a3222ebc28a9d5b983c1a6f29fba9dbcc91f94be0aa48023a6fcb9"
+    }
+  }
+}
