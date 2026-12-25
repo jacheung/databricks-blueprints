@@ -184,8 +184,10 @@ harness is replaced by AI Runtime.
 1. **Docs.** Diagrams migrated from the sandbox into `docs/`, plus `data_flow` (done). README skeleton that leads with the data table.
 2. **Data.** [Generator](00_generate_data.py) implemented. Local full builds matched the
    [reference checksums](snapshots/reference_build.json) for all seven tables with reversed catalog input order.
-   Next, run the [data job](resources/generate_data.job.yml) on Databricks and verify the published Delta tables
-   against the [reproducibility requirements](#reproducibility-requirements-for-00_generate_datapy) before training.
+   The [data job](resources/generate_data.job.yml) on serverless (environment 4, Python 3.12.3) matched all seven
+   reference checksums (done, 2026-12-24). Stored floats are rounded, because macOS and Linux `exp()` differ in the
+   last digit. Note the checksums are computed in Python before the Delta write; `sim_sessions` was also compared
+   row by row from Delta.
 3. **Tracer bullet.** Tiny data, one feature per tower, every step end to end: features → training set → towers →
    `log_model` → `score_batch` → index → endpoint returns a top 10 (logged-in and guest).
 4. **Stage 2.** Full batch features, scale the data, baselines and the ablation.

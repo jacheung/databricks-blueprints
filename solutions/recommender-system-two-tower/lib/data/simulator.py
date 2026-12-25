@@ -138,7 +138,7 @@ def simulate(tables, n_users, n_sessions):
                 "started_at": t,
                 "intent_category": cat,
                 "intent_brand": brand,
-                "intent_price_target": float(target),
+                "intent_price_target": round(target, 2),
                 "split": "train" if day < CUTOFF else "test",
             }
         )

@@ -43,6 +43,8 @@ def test_rebuild_and_session_contract(data):
     assert data == simulate(fixture(True), 200, 5000)
     sessions = {s["session_id"]: s for s in data["sim_sessions"]}
     assert len(sessions) == 5000
+    # Stored floats are rounded, so last-digit libm differences between macOS and Linux cannot change the checksums.
+    assert all(s["intent_price_target"] == round(s["intent_price_target"], 2) for s in sessions.values())
     assert 1800 < sum(s["user_id"] is None for s in sessions.values()) < 2200
     dates = {p["product_id"]: p["launch_date"] for p in fixture()["products"].to_pylist()}
     events = data["session_events"]
